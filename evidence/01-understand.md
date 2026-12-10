@@ -1,7 +1,8 @@
 # WHENLAST AI — Stage 1 of 8: Understand
 
-**Date:** 10 December 2026  
-**Status:** Findings and proposed decisions for review. Stage 2 awaits the project owner's approval.
+**Date** · 10 December 2026
+
+**Status** · Stage 1 findings were approved in PR #1. The current delivery proposal is in the [Stage 2 plan](../PLAN.md).
 
 ## 1. Problem and first users
 
@@ -28,15 +29,15 @@ Other possible alternatives include paper receipts, messaging apps, calendars an
 - Use one short workflow for both home and bike tasks. Offer familiar examples and allow custom names without setting up an asset catalog or a maintenance schedule.
 - Let someone use an ordinary phone browser with no account. The core workflow should work offline after initial setup.
 
-**Proposed first-release decision:** Prioritize recording, correcting and finding dates. Keep shared accounts, automatic notifications, receipt attachments and AI-generated answers outside the initial scope. The project name does not establish whether the challenge requires an AI feature at runtime. Check the official rules before committing to the release scope.
+**Proposed first-release decision:** Prioritize recording, correcting and finding dates. Keep shared accounts, automatic notifications, receipt attachments and AI-generated answers outside the initial scope. Verify any competition requirements for runtime AI separately from the product scope.
 
 ## 4. Technical feasibility and adoption
 
-A small mobile-friendly web app is plausible within 48 hours if the scope stays focused. A static site uses HTML, CSS and JavaScript without a server-side app. The first online visit would save the app files on the phone through a browser feature called a service worker. The browser's local storage can keep a small text history across sessions. The core actions should then run in airplane mode on supported browsers. A real-device test is needed, including reopening the app offline. [MDN service workers](https://github.com/mdn/content/blob/main/files/en-us/web/api/service_worker_api/index.md) · [MDN local storage](https://github.com/mdn/content/blob/main/files/en-us/web/api/window/localstorage/index.md)
+A small, mobile-friendly web app can use static HTML, CSS and JavaScript with local browser storage. Stage 1 considered a hosted static site that would cache its files through a service worker after the first visit. Real-device tests are needed for offline reopening and record persistence. [MDN service workers](https://github.com/mdn/content/blob/main/files/en-us/web/api/service_worker_api/index.md) · [MDN local storage](https://github.com/mdn/content/blob/main/files/en-us/web/api/window/localstorage/index.md)
 
-For a runnable GitHub release, the preferred route is a public repository with a free GitHub Pages link on its default address, subject to repository settings and challenge rules. A tagged source release with simple local run instructions can provide a second route. This design needs no paid API, hosting, domain or database. No app, release or offline behavior has been tested in this stage. [GitHub Pages documentation](https://github.com/github/docs/blob/main/content/pages/getting-started-with-github-pages/what-is-github-pages.md) · [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages)
+Stage 1 evaluated free GitHub Pages and a tagged source release with local run instructions. Stage 2 proposes a downloadable single HTML file, subject to real-phone checks. The product can operate without paid services, external databases or a hosted app. Stage 1 recorded no app, release or offline test results. [GitHub Pages documentation](https://github.com/github/docs/blob/main/content/pages/getting-started-with-github-pages/what-is-github-pages.md) · [GitHub Pages availability](https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages) · [Stage 2 plan](../PLAN.md)
 
-Adoption depends on two separate moments: remembering to record the activity and finding the date later. Fast entry may help, but someone whose receipt or message already answers the question may have little reason to switch. Rare tasks also make daily usage a poor measure. A 48-hour challenge can test ease of use. Observing whether people return when another real task happens takes longer.
+Adoption depends on two separate moments: remembering to record the activity and finding the date later. Fast entry may help, but someone whose receipt or message already answers the question may have little reason to switch. Rare tasks also make daily usage a poor measure. Test ease of use with short tasks and observe repeat use when another real activity occurs.
 
 ## 5. Risks and assumptions to validate
 
@@ -46,8 +47,8 @@ Adoption depends on two separate moments: remembering to record the activity and
 | People will remember to log completed work. | Ask what happened immediately after a recent job. In a follow-up pilot, count entries people made on their own when real activities occurred. |
 | Users know the date and can distinguish similar items. | Test an older activity and two similar items, such as two bikes. Observe how they handle an unknown date and whether their chosen labels help them find the right record. |
 | One phone is enough. | Ask who performs, records and checks each activity, and what happens when someone changes phones. Browser data can be lost if site data is cleared. Test whether users understand what stays on their device and whether they need a backup. |
-| Offline access matters and works on the phones people use. | Ask where users normally look up dates. Test initial online setup, then offline reopen, logging, correction and retrieval on target phones. |
-| Reminders may matter more than history. | Ask what decision the person was trying to make and whether the missing information was a completion date, a future due date or both. Verify the challenge's runtime AI and submission requirements separately. |
+| Offline access matters and works on the phones people use. | Ask where users normally look up dates. Test opening the release, then offline reopening, logging, correction and retrieval on target phones. |
+| Reminders may matter more than history. | Ask what decision the person was trying to make and whether the missing information was a completion date, a future due date or both. |
 
 ## 6. Measurable success criteria
 
@@ -58,8 +59,8 @@ These are proposed targets, with zero participants or runs recorded in Stage 1. 
 | Evidence of a problem | At least 3 of 5 describe a specific incident in the past six months where finding a last-completed date took extra effort or delayed a decision. |
 | Easy to log | At least 4 of 5 record a completed activity correctly, without coaching, within 20 seconds from the main screen. |
 | Easy to find | At least 4 of 5 find the correct latest date among several sample activities without coaching within 10 seconds. |
-| Offline and persistence | On Android Chrome and iPhone Safari, after one successful online setup, reopen in airplane mode, create and correct an entry, view its history, then reopen again and verify the corrected date persists. Require all scripted steps to pass on both. Report any unavailable device as untested. |
-| Runnable and free | By hour 48, a tester can open a runnable GitHub release using its README and complete one save-and-find task. Verify that the release requires ₹0 in additional project costs and no paid services. |
+| Offline and persistence | On Android Chrome and iPhone Safari, after opening the release through the intended path, reopen in airplane mode, create and correct an entry, view its history, then reopen again and verify the corrected date persists. Require all scripted steps to pass on both. Report any unavailable device as untested. |
+| Runnable and free | A tester follows the GitHub release instructions and completes a save-and-find task. Verify that the release runs without paid services. |
 | Early repeat use | In a follow-up of up to 30 days, aim for at least 3 of the first 5 pilot users who encounter another relevant activity to log it without prompting. Record how many users had an opportunity. Mark the target inconclusive if fewer than five encounter a relevant activity. |
 
 ## 7. Five unbiased customer validation questions
@@ -76,6 +77,6 @@ Ask these before showing the idea. Invite specific examples and accept that the 
 
 WHENLAST AI चा उद्देश “हे काम शेवटचे कधी केले?” या प्रश्नाचे उत्तर पटकन मिळवून देणे हा आहे. सुरुवातीला घराची देखभाल पाहणारे आणि स्वतःच्या दुचाकीची सर्व्हिस करणारे लोक यांच्याशी बोलून ही अडचण किती वेळा येते आणि तिचा काय परिणाम होतो हे तपासावे.
 
-नोट्स अॅपमध्ये तारखा लिहून ठेवता येतात आणि काही देखभाल साधने शेवटची तारीखही दाखवतात. WHENLAST मध्ये कमी टप्प्यांत तारीख नोंदवता आणि शोधता येते का, हे तपासणे महत्त्वाचे आहे. पहिल्यांदा इंटरनेटवर अॅप उघडल्यानंतर ते ऑफलाइन चालावे, असा प्रस्ताव आहे. फोन बदलल्यास किंवा ब्राउझरचा डेटा पुसल्यास जुन्या नोंदी हरवू शकतात.
+नोट्स अॅपमध्ये तारखा लिहून ठेवता येतात आणि काही देखभाल साधने शेवटची तारीखही दाखवतात. WHENLAST मध्ये कमी टप्प्यांत तारीख नोंदवता आणि शोधता येते का, हे तपासणे महत्त्वाचे आहे. अॅपची फाईल एकदा डाउनलोड केल्यावर ती इंटरनेटशिवाय उघडता यावी, असा Stage 2 चा प्रस्ताव आहे. फोन बदलल्यास किंवा ब्राउझरचा डेटा पुसल्यास जुन्या नोंदी हरवू शकतात.
 
-पहिल्या चाचणीसाठी उद्दिष्ट असे आहे की पाचपैकी किमान चार जण मदतीशिवाय २० सेकंदांत नोंद करतील आणि १० सेकंदांत योग्य तारीख शोधतील. ही उद्दिष्टे आहेत. मुलाखती आणि चाचण्या अजून झालेल्या नाहीत. टप्पा २ तुमच्या मंजुरीनंतरच सुरू होईल.
+पहिल्या चाचणीसाठी उद्दिष्ट असे आहे की पाचपैकी किमान चार जण मदतीशिवाय २० सेकंदांत नोंद करतील आणि १० सेकंदांत योग्य तारीख शोधतील. ही उद्दिष्टे आहेत. मुलाखती आणि चाचण्या अजून झालेल्या नाहीत. फोनवर फाईल उघडते आणि नोंदी टिकतात का, हे Stage 2 च्या आराखड्यानुसार प्रत्यक्ष तपासायचे आहे.
