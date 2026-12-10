@@ -10,63 +10,97 @@
 <style>
   :root {
     font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", sans-serif;
-    color: #192e25;
-    background: #f7f6f0;
-    --ink: #192e25;
-    --muted: #526259;
-    --line: #d9ded4;
-    --paper: #fffef9;
-    --green: #214c3c;
-    --dark: #122e24;
-    --gold: #f5cb79;
-    --red: #8a3828;
+    color-scheme: light;
+    scroll-padding-top: 5rem;
+    color: #192549;
+    background: #f1f3fb;
+    --ink: #192549;
+    --muted: #455477;
+    --accent: #334b94;
+    --deep: #223876;
+    --edge: #6474a851;
+    --control-edge: #6b7bae;
+    --hi: #fffe;
+    --paper: #f7f8ff;
+    --veil: linear-gradient(140deg, #fffffff0, #f3f5ffb8 60%, #eef2ffc9);
+    --glint: inset 0 1px 0 var(--hi), inset 0 -1px 0 #a8b8ed22;
+    --lift: 0 10px 26px #21356812;
+    --red: #8c2d3d;
   }
-
   *, *::before, *::after { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin: 0; min-width: 0; }
+  body {
+    margin: 0; min-width: 0; min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 88% 11%, #d2dafe 0, transparent 42rem),
+      radial-gradient(ellipse at 2% 30%, #d5e8fc 0, transparent 39rem),
+      radial-gradient(ellipse at 100% 83%, #f4dbec 0, transparent 36rem),
+      linear-gradient(150deg, #f4f5ff, #f0f2fa 65%, #e8edfb);
+  }
   h1, h2, h3, p { margin: 0; }
-  button, input, select { font: inherit; }
+  button, input, select, textarea { font: inherit; }
   button { cursor: pointer; }
   button:disabled { cursor: default; }
-  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible {
-    outline: 3px solid #40795e;
-    outline-offset: 3px;
+  :is(button, input, select, textarea, summary, a):focus-visible {
+    outline: 3px solid #3456b6; outline-offset: 3px;
   }
-
-  .wrap { width: min(100% - 2rem, 69rem); margin-inline: auto; }
-  .mast { border-bottom: 1px solid var(--line); }
-  .mast-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
-  .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 790; letter-spacing: .015em; }
+  .wrap { width: min(100% - 1.5rem, 72rem); margin-inline: auto; }
+  .mast { position: sticky; top: .55rem; z-index: 5; padding-top: .65rem; }
+  .glass, .mast-inner, .card, .history li, .detail-summary, .empty, dialog {
+    border: 1px solid var(--edge);
+    background: var(--veil);
+    box-shadow: var(--glint), var(--lift);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+  .mast-inner {
+    min-height: 3.65rem; padding: .27rem .4rem .27rem .55rem; border-radius: 1.15rem;
+    display: flex; align-items: center; justify-content: space-between; gap: .3rem;
+    background: linear-gradient(130deg, #fffffff2, #f3f6ffdc); box-shadow: var(--glint), 0 10px 30px #283b701e;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: .54rem; color: var(--ink);
+    padding: .18rem; min-height: 2.75rem; border: 0; border-radius: .68rem; background: transparent;
+    font-weight: 810; letter-spacing: .065em; font-size: .82rem; white-space: nowrap;
+  }
   .mark, .clock { display: grid; place-items: center; flex: none; }
-  .mark { width: 2.1rem; height: 2.1rem; border-radius: .75rem; color: var(--gold); background: var(--dark); }
-  .clock::before {
-    content: ""; width: 1em; height: 1em; border: 1.5px solid currentColor; border-radius: 50%;
+  .mark {
+    width: 2.15rem; height: 2.15rem; border-radius: .72rem; color: #f5f7ff;
+    background: linear-gradient(145deg, #6e83d2 1%, #3a58a8 40%, #263973);
+    box-shadow: inset 0 1px 0 #fff9, 0 3px 8px #34477b45;
+    font-size: 1.07rem;
   }
+  .clock::before, .clock::after { content: ""; grid-area: 1 / 1; }
+  .clock::before { width: 1em; height: 1em; border: 1.5px solid currentColor; border-radius: 50%; }
   .clock::after {
-    content: ""; grid-area: 1 / 1; width: .27em; height: .38em;
-    border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    width: .27em; height: .38em; border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
     transform: translate(.09em, -.11em);
   }
-  .clock::before { grid-area: 1 / 1; }
 
   .button {
-    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
-    min-height: 2.75rem; padding: .55rem .9rem; border: 1px solid transparent;
-    border-radius: .65rem; background: transparent; color: var(--green);
-    font-size: .9rem; font-weight: 680; line-height: 1.35; text-align: center;
+    display: inline-flex; align-items: center; justify-content: center; gap: .48rem;
+    min-height: 2.75rem; min-width: 2.75rem; padding: .48rem .78rem; border: 1px solid transparent;
+    border-radius: .8rem; background: transparent; color: var(--deep);
+    font-size: .87rem; font-weight: 680; line-height: 1.35; text-align: center;
+    transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
   }
-  .button:hover { background: #edf1ea; }
-  .button.outline { border-color: var(--line); background: var(--paper); }
-  .button.outline:hover { background: #edf1ea; }
-  .button.primary { background: var(--green); color: #fff; }
-  .button.primary:hover { background: #163d2d; }
-  .button.gold { color: #232e21; background: var(--gold); }
-  .button.gold:hover { background: #ffda91; }
+  .button:hover { background-color: #e0e7fd; }
+  .button:active:not(:disabled) { transform: scale(.973); }
+  .button.outline, .button.glass-button {
+    border-color: var(--control-edge); background: linear-gradient(150deg, #ffffffe8, #e9eeffc4);
+    box-shadow: var(--glint);
+  }
+  .button.outline:hover, .button.glass-button:hover { box-shadow: var(--glint), 0 4px 12px #273f8624; }
+  .button.primary {
+    color: #fff; border-color: #213773;
+    background: linear-gradient(150deg, #526ac0 0, #334b94 58%, #263a78);
+    box-shadow: inset 0 1px 0 #f5f5ff73, 0 5px 13px #2f478942;
+  }
+  .button.primary:hover { background: linear-gradient(150deg, #435cb3, #263b83); }
   .button.danger { color: var(--red); }
-  .button.danger:hover { background: #faebe5; }
-  .button:disabled { color: var(--muted); background: #eff1eb; }
-  .plus { font-size: 1.28rem; line-height: 1; font-weight: 500; }
+  .button.danger:hover { background: #f8e9ee; }
+  .button:disabled { color: var(--muted); background: #e8ecf7; box-shadow: none; }
+  .plus { font-size: 1.27rem; line-height: 1; font-weight: 520; }
   .settings-icon { position: relative; width: 1rem; height: 1rem; flex: none; }
   .settings-icon::before, .settings-icon::after {
     content: ""; position: absolute; inset-inline: 1px; height: 1.5px; background: currentColor;
@@ -74,165 +108,170 @@
   .settings-icon::before { top: .29rem; }
   .settings-icon::after { bottom: .29rem; }
   .settings-icon i {
-    position: absolute; z-index: 1; width: .29rem; height: .29rem; border: 1.5px solid currentColor;
+    position: absolute; width: .29rem; height: .29rem; border: 1.5px solid currentColor;
     border-radius: 50%; background: var(--paper); left: .24rem; top: .19rem;
   }
   .settings-icon i + i { left: auto; right: .24rem; top: auto; bottom: .19rem; }
+  .mic-icon { width: 1.08rem; height: 1.16rem; position: relative; display: inline-block; flex: none; }
+  .mic-icon::before {
+    content: ""; position: absolute; top: 0; left: .29rem; width: .5rem; height: .68rem;
+    border: 1.5px solid currentColor; border-radius: .4rem;
+  }
+  .mic-icon::after {
+    content: ""; position: absolute; top: .39rem; left: .13rem; width: .82rem; height: .55rem;
+    border: 1.5px solid currentColor; border-top: 0; border-radius: 0 0 .65rem .65rem;
+  }
+  .mic-icon i { position: absolute; width: 1.5px; height: .24rem; bottom: 0; left: calc(50% - .75px); background: currentColor; }
 
-  main.wrap { padding-block: 1.4rem 3rem; }
-  .notice {
-    display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .9rem;
-    margin-bottom: 1rem; padding: .7rem .85rem; border: 1px solid #e4cc9e;
-    border-radius: .75rem; background: #fff2d6; color: #5f4726; font-size: .9rem;
+  main.wrap { padding-block: 1.05rem 3rem; }
+  .notice, .error {
+    border: 1px solid #a96f646e; border-radius: .9rem; background: #fbebea; color: #622b36;
   }
+  .notice { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .9rem; padding: .7rem .8rem; font-size: .9rem; }
   .notice p { flex: 1 1 16rem; }
-  .notice .button { flex-shrink: 0; }
   .hero {
-    position: relative; isolation: isolate; overflow: hidden; display: grid; gap: .6rem;
-    min-height: 14rem; align-content: center; justify-items: start; padding: 1.6rem 1.2rem;
-    border-radius: 1.15rem; background: var(--dark); color: #fffaf0;
-  }
-  .hero::before {
-    content: ""; position: absolute; z-index: -1; inset: 0;
-    background: radial-gradient(ellipse at 100% 25%, #315e48 0, transparent 58%);
+    position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; justify-items: start;
+    gap: .65rem; min-height: 17rem; padding: 1.45rem 1.1rem; border-radius: 1.65rem; color: #172858;
+    background:
+      linear-gradient(106deg, #fcfdff 5%, #f1f5ffe7 49%, #f1eeff55 100%),
+      radial-gradient(ellipse at 84% 14%, #bbdafe 8%, transparent 51%),
+      radial-gradient(ellipse at 90% 90%, #dcbefe 8%, transparent 55%), #e6eafb;
+    border: 1px solid #8195cb65;
+    box-shadow: var(--glint), 0 13px 32px #394e9125;
   }
   .orbit {
-    position: absolute; z-index: -1; width: 26rem; height: 26rem; border: 1px solid #a9c0a64a;
-    border-radius: 50%; right: -14rem; top: 50%; transform: translateY(-50%); opacity: .65;
-    box-shadow: 0 0 0 1.9rem #c8d6b012, 0 0 0 4rem #c8d6b015, inset 0 0 0 2.15rem #c8d6b00d;
+    position: absolute; z-index: -1; right: -8.7rem; bottom: -8.5rem; width: 21rem; aspect-ratio: 1;
+    border-radius: 50%; border: 1px solid #f9fbffc9; transform: rotate(-23deg);
+    background: conic-gradient(from 160deg, #eff5ff00, #eaf4ff84, #fdfffeb0, #aabcfc39, #fdfbff9e, #eff5ff00);
+    box-shadow: inset 0 1px 14px #fff8, inset 0 -18px 38px #586ecb36, 0 14px 22px #395db146;
   }
+  .orbit::before, .orbit::after { content: ""; position: absolute; border-radius: 50%; }
   .orbit::before {
-    content: ""; position: absolute; inset: 4.2rem; border: 1px solid #b6cdb64d; border-radius: 50%;
+    inset: 17%; border: 1px solid #fff9;
+    background: radial-gradient(circle at 36% 23%, #ffffffc4, #d9eaff00 58%), linear-gradient(145deg, #d1e6ff72, #edf0ff12 70%, #a7bafb7a);
+    box-shadow: inset 0 1px 8px #fff8, 0 5px 17px #334f8d39;
   }
-  .orbit::after {
-    content: ""; position: absolute; width: .65rem; height: .65rem; border-radius: 50%; background: var(--gold);
-    top: 3.2rem; left: 4.3rem; box-shadow: 0 0 0 .35rem #f5cb7930;
-  }
-  .hero-date { color: #dbebcd; font-size: .84rem; font-weight: 650; }
-  .hero h1, .section-head h2, .empty h3, .detail-title, dialog h2 {
-    font-family: Georgia, "Noto Serif Devanagari", serif; font-weight: 500; line-height: 1.13;
-  }
-  .hero h1 { font-size: clamp(2.1rem, 5.5vw, 4.05rem); letter-spacing: -.04em; overflow-wrap: anywhere; }
-  :lang(mr) .hero h1, :lang(hi) .hero h1 { letter-spacing: 0; line-height: 1.2; }
-  .hero > p:not(.hero-date) { max-width: 35ch; color: #e5eddc; font-size: .96rem; }
-  .hero .button { margin-top: .38rem; }
-  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: .7rem; margin: 1.75rem 0 .85rem; }
-  .section-head h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); }
-  .section-head p { color: var(--muted); flex: none; font-size: .86rem; }
-
-  .filters { display: grid; gap: .65rem; margin-bottom: 1rem; }
+  .orbit::after { width: .72rem; height: .72rem; left: 22%; top: 15%; background: #fbfdff; box-shadow: 0 0 18px 7px #fff9; }
+  .hero-date { color: #425d96; font-size: .79rem; font-weight: 720; letter-spacing: .02em; }
+  .hero h1 { max-width: 16ch; font-size: clamp(2.17rem, 6vw, 4.5rem); font-weight: 750; line-height: 1.01; letter-spacing: -.06em; overflow-wrap: anywhere; }
+  :is(:lang(mr), :lang(hi)) .hero h1 { letter-spacing: 0; line-height: 1.16; max-width: 21ch; }
+  .hero > p:not(.hero-date) { max-width: 39ch; color: #35486d; font-size: .93rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .48rem; margin-top: .35rem; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin: 1.55rem 0 .72rem; }
+  .section-head h2, .detail-title, dialog h2, .empty h3 { font-weight: 735; letter-spacing: -.035em; line-height: 1.18; }
+  :is(:lang(mr), :lang(hi)) :is(.section-head h2, .detail-title, dialog h2, .empty h3) { letter-spacing: 0; }
+  .section-head h2 { font-size: clamp(1.48rem, 3vw, 1.95rem); }
+  .section-head p { color: var(--muted); text-align: end; font-size: .82rem; }
+  .filters { display: grid; gap: .55rem; margin-bottom: .9rem; }
+  .search-line { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem; }
   .field { display: grid; gap: .32rem; align-content: start; min-width: 0; }
-  .field label, .field-label { color: var(--ink); font-size: .9rem; font-weight: 650; }
-  input:not([type=checkbox]), select {
-    width: 100%; min-width: 0; min-height: 2.85rem; padding: .54rem .7rem;
-    border: 1px solid #aebbad; border-radius: .65rem; background: var(--paper); color: var(--ink);
+  .field label { color: var(--ink); font-size: .9rem; font-weight: 670; }
+  input:not([type=checkbox]), select, textarea {
+    width: 100%; min-width: 0; min-height: 2.85rem; padding: .54rem .67rem; border: 1px solid var(--control-edge);
+    border-radius: .8rem; background: linear-gradient(130deg, #fffffff5, #f4f6ffdd); color: var(--ink); box-shadow: var(--glint);
   }
-  input::placeholder { color: #58675e; opacity: 1; }
+  textarea { min-height: 6rem; resize: vertical; }
+  :is(input, textarea)::placeholder { color: #4b5a7c; opacity: 1; }
   .search { position: relative; }
-  .search-icon {
-    position: absolute; left: .88rem; top: .88rem; width: .74rem; height: .74rem;
-    border: 1.6px solid #63756a; border-radius: 50%; pointer-events: none;
-  }
-  .search-icon::after {
-    content: ""; position: absolute; top: .57rem; left: .52rem; width: .35rem; height: 1.6px;
-    background: #63756a; transform: rotate(45deg);
-  }
-  .search input { padding-inline-start: 2.3rem; }
+  .search-icon { position: absolute; left: .88rem; top: .89rem; width: .76rem; height: .76rem; border: 1.6px solid #52699e; border-radius: 50%; pointer-events: none; }
+  .search-icon::after { content: ""; position: absolute; top: .57rem; left: .52rem; width: .35rem; height: 1.6px; background: #52699e; transform: rotate(45deg); }
+  .search input { padding-inline-start: 2.25rem; }
+  .search-voice { padding-inline: .72rem; }
 
-  .cards { display: grid; gap: .8rem; list-style: none; padding: 0; margin: 0; }
-  .card, .history li, .detail-summary, .empty {
-    background: var(--paper); border: 1px solid var(--line); border-radius: .9rem;
-  }
-  .card { display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 1rem; }
-  .tag {
-    align-self: start; display: inline-flex; align-items: center; gap: .38rem; width: fit-content;
-    border-radius: 2rem; padding: .25rem .6rem; color: #305640; background: #e9efe6;
-    font-size: .76rem; font-weight: 700;
-  }
-  .tag::before { content: ""; width: .38rem; height: .38rem; border-radius: 50%; background: currentColor; }
-  .tag.vehicle { color: #285267; background: #e5eff5; }
-  .tag.bills { color: #694d26; background: #f7eedc; }
-  .tag.health { color: #684765; background: #f2eaf2; }
-  .tag.other { color: #515950; background: #ebeee8; }
-  .card h3 { font-size: 1.16rem; line-height: 1.27; margin: .65rem 0 .5rem; overflow-wrap: anywhere; }
-  .metric { color: var(--muted); font-size: .82rem; }
-  .date { font-weight: 720; font-size: 1.02rem; }
+  .cards, .history { display: grid; gap: .73rem; list-style: none; padding: 0; margin: 0; }
+  :is(.card, .history li, .detail-summary, .empty) { border-radius: 1.15rem; }
+  .card { display: flex; flex-direction: column; min-width: 0; padding: .97rem; }
+  .tag { align-self: start; display: inline-flex; align-items: center; gap: .35rem; width: fit-content; border-radius: .8rem; padding: .23rem .53rem; color: #1b5a56; background: #dbeeea; font-size: .73rem; font-weight: 690; }
+  .tag::before { content: ""; width: .36rem; height: .36rem; border-radius: 50%; background: currentColor; }
+  .tag.vehicle { color: #264d83; background: #dce9fb; }
+  .tag.bills { color: #694b28; background: #f7ecdc; }
+  .tag.health { color: #6b3b68; background: #f1e3f2; }
+  .tag.other { color: #3d4b72; background: #e7eafd; }
+  .card h3 { font-size: 1.13rem; line-height: 1.27; margin: .6rem 0 .5rem; overflow-wrap: anywhere; }
+  .metric { color: var(--muted); font-size: .78rem; }
+  .date { font-weight: 740; font-size: 1.06rem; }
   .elapsed { color: var(--muted); font-size: .86rem; }
-  .due { display: inline-block; align-self: start; color: #584828; font-size: .82rem; margin-top: .55rem; }
-  .due.overdue { color: var(--red); font-weight: 650; }
-  .card-actions { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; justify-content: space-between; padding-top: .75rem; margin-top: auto; }
-  .card-actions .button { padding-inline: .62rem; }
-  .empty { display: grid; justify-items: center; gap: .45rem; text-align: center; padding: 2rem 1rem; }
-  .empty .clock { width: 2.6rem; height: 2.6rem; border-radius: .78rem; background: #eaf0e5; color: #335e46; font-size: 1.25rem; margin-bottom: .18rem; }
-  .empty h3 { font-size: 1.45rem; }
-  .empty p, .hint { color: var(--muted); font-size: .91rem; }
-  .empty p { max-width: 36ch; }
-  .footnote { margin-top: 1.35rem; color: var(--muted); font-size: .82rem; }
-  .footnote::before { content: "●"; margin-right: .45rem; color: #387555; font-size: .58em; vertical-align: .2em; }
+  .due { display: inline-block; align-self: start; color: #5f481e; font-size: .82rem; margin-top: .52rem; }
+  .due.overdue { color: var(--red); font-weight: 680; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: .33rem; align-items: center; justify-content: space-between; padding-top: .72rem; margin-top: auto; }
+  .card-actions .button { padding-inline: .53rem; }
+  .empty { display: grid; justify-items: center; gap: .42rem; text-align: center; padding: 1.65rem 1rem; }
+  .empty .clock { width: 2.6rem; height: 2.6rem; border-radius: .82rem; background: linear-gradient(145deg, #eff3ff, #dce5ff); box-shadow: var(--glint); color: #425b9d; font-size: 1.24rem; margin-bottom: .14rem; }
+  .empty h3 { font-size: 1.25rem; }
+  .empty p, .hint { color: var(--muted); font-size: .88rem; }
+  .empty p { max-width: 37ch; }
+  .footnote { margin-top: 1.12rem; color: var(--muted); font-size: .8rem; }
+  .footnote::before { content: "●"; margin-right: .43rem; color: #536fae; font-size: .58em; vertical-align: .2em; }
 
-  .back { margin-bottom: .75rem; padding-inline-start: 0; }
-  .detail-summary { display: grid; align-content: start; justify-items: start; gap: .4rem; padding: 1.1rem; }
-  .detail-title { font-size: clamp(1.85rem, 4vw, 3rem); overflow-wrap: anywhere; max-width: 100%; }
-  .detail-actions, .history-actions { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
-  .detail-actions { margin-top: .3rem; }
-  .history { display: grid; gap: .55rem; list-style: none; padding: 0; margin: 0; }
-  .history li {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem;
-    padding: .65rem .8rem;
-  }
-
+  .back { margin-bottom: .65rem; padding-inline-start: 0; }
+  .detail-summary { display: grid; align-content: start; justify-items: start; gap: .42rem; padding: 1rem; }
+  .detail-title { font-size: clamp(1.78rem, 4vw, 2.85rem); overflow-wrap: anywhere; max-width: 100%; }
+  :is(.detail-actions, .history-actions, .settings-actions, .voice-actions) { display: flex; flex-wrap: wrap; gap: .36rem; align-items: center; }
+  .detail-actions { margin-top: .26rem; }
+  .history li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem; padding: .62rem .75rem; }
   dialog {
     max-width: min(100% - 1.25rem, 32rem); width: 100%; max-height: calc(100% - 1.25rem);
-    padding: 1.05rem; border: 1px solid var(--line); border-radius: 1rem;
-    background: var(--paper); color: var(--ink); box-shadow: 0 18px 70px #10241733;
+    padding: 1rem; border-radius: 1.25rem; color: var(--ink);
+    background: linear-gradient(145deg, #fffffff5, #ebeffff0);
+    box-shadow: var(--glint), 0 22px 64px #17255249;
   }
-  dialog::backdrop { background: #112a23a8; }
-  .dialog-top { display: flex; justify-content: space-between; gap: .65rem; align-items: center; margin-bottom: .65rem; }
-  dialog h2 { font-size: 1.65rem; }
-  .close { flex: none; width: 2.75rem; padding: 0; font-size: 1.45rem; }
-  .stack > * + * { margin-top: .8rem; }
-  .two-fields { display: grid; gap: .75rem; }
-  .check { display: flex; gap: .55rem; align-items: center; min-height: 2.75rem; color: var(--muted); }
-  input[type=checkbox] { width: 1.13rem; height: 1.13rem; accent-color: var(--green); }
-  details { padding: .35rem .65rem .65rem; background: #f4f5ee; border-radius: .6rem; }
-  summary { min-height: 2.35rem; padding: .45rem 0; cursor: pointer; color: var(--green); font-weight: 650; font-size: .9rem; }
-  details[open] summary { margin-bottom: .35rem; }
-  .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .42rem; margin-top: 1rem; }
-  .error { min-width: 0; overflow-wrap: anywhere; border-radius: .55rem; padding: .55rem .68rem; color: var(--red); background: #faebe5; font-size: .9rem; }
-  .settings-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
-  .restore-preview { padding: .7rem .8rem; background: #edf2e9; border-radius: .6rem; overflow-wrap: anywhere; }
-  .restore-preview > * + * { margin-top: .45rem; }
-  .status { position: fixed; z-index: 2; bottom: 1rem; right: 1rem; left: 1rem; pointer-events: none; text-align: center; }
-  .status span {
-    display: inline-block; max-width: 33rem; padding: .6rem .9rem; border-radius: .7rem;
-    color: #fff; background: #214c3c; box-shadow: 0 4px 12px #10241725;
+  dialog[open] { animation: glass-in 160ms ease-out; }
+  @keyframes glass-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
   }
+  dialog::backdrop { background: #1b285370; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .dialog-top { display: flex; justify-content: space-between; gap: .6rem; align-items: center; margin-bottom: .6rem; }
+  dialog h2 { font-size: 1.47rem; }
+  .close { flex: none; width: 2.75rem; padding: 0; font-size: 1.4rem; }
+  .stack > * + * { margin-top: .72rem; }
+  .two-fields { display: grid; gap: .65rem; }
+  .check { display: flex; gap: .52rem; align-items: center; min-height: 2.75rem; color: var(--muted); }
+  input[type=checkbox] { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+  details, .restore-preview, .voice-answer { padding: .45rem .63rem .64rem; background: #e8edfc; border: 1px solid #8195c644; border-radius: .78rem; overflow-wrap: anywhere; }
+  summary { min-height: 2.75rem; padding: .58rem 0; cursor: pointer; color: var(--deep); font-weight: 670; font-size: .88rem; }
+  details[open] summary { margin-bottom: .3rem; }
+  .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; margin-top: .9rem; }
+  .error { min-width: 0; overflow-wrap: anywhere; padding: .52rem .6rem; font-size: .88rem; }
+  :is(.restore-preview, .voice-answer) > * + * { margin-top: .4rem; }
+  .voice-choices { display: flex; flex-wrap: wrap; gap: .38rem; }
+  .voice-choices .button { overflow-wrap: anywhere; min-width: 0; }
+  .status { position: fixed; z-index: 6; bottom: 1rem; right: 1rem; left: 1rem; pointer-events: none; text-align: center; }
+  .status span { display: inline-block; max-width: 33rem; padding: .55rem .85rem; border-radius: .83rem; color: #fff; background: #293f84; box-shadow: 0 5px 13px #263b7b39; }
   .status span:empty { display: none; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
   @media (min-width: 38rem) {
-    .wrap { width: min(100% - 3.5rem, 69rem); }
-    main.wrap { padding-top: 2rem; }
-    .hero { min-height: 16rem; padding: 2rem 2.15rem; }
-    .orbit { right: -7.5rem; }
+    .wrap { width: min(100% - 3rem, 72rem); }
+    .mast { top: .7rem; padding-top: .85rem; }
+    .mast-inner { padding-inline: .7rem; }
+    main.wrap { padding-top: 1.45rem; }
+    .hero { min-height: 18rem; padding: 2rem 2.2rem; }
+    .orbit { right: -2.1rem; bottom: -10.5rem; width: 31rem; }
     .filters { grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem); }
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .two-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    dialog, .detail-summary { padding: 1.35rem; }
+    dialog, .detail-summary { padding: 1.22rem; }
   }
-
   @media (min-width: 62rem) {
-    .hero { min-height: 18.5rem; padding: 2.25rem 2.65rem; }
-    .orbit { right: 2.4rem; width: 27rem; height: 27rem; }
+    .hero { min-height: 22rem; padding: 2.35rem 3rem; }
+    .orbit { right: 3.5rem; bottom: -10rem; width: 34rem; }
     .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .card { padding: 1.08rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .button:active:not(:disabled) { transform: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    :is(.glass, .mast-inner, .card, .history li, .detail-summary, .empty, dialog) { background: #fbfcff; backdrop-filter: none; }
+    dialog::backdrop { background: #252e50a8; backdrop-filter: none; }
   }
 </style>
 </head>
 <body>
 <header class="mast">
   <div class="wrap mast-inner">
-    <div class="brand"><span class="mark clock" aria-hidden="true"></span><span>WHENLAST AI</span></div>
+    <button class="brand" id="home-link" type="button" data-label="homeNavigation" aria-label="Home"><span class="mark clock" aria-hidden="true"></span><span>WHENLAST AI</span></button>
     <button class="button outline" id="settings-open" type="button">
       <span class="settings-icon" aria-hidden="true"><i></i><i></i></span><span data-text="settings">Settings</span>
     </button>
@@ -251,7 +290,10 @@
       <p id="hero-date" class="hero-date"></p>
       <h1 id="home-title" data-text="homeTitle">When did you last do it?</h1>
       <p data-text="homeIntro">Keep track of everyday tasks and find the date when you need it.</p>
-      <button class="button gold" id="add-activity" type="button"><span class="plus" aria-hidden="true">+</span><span data-text="addActivity">Add activity</span></button>
+      <div class="hero-actions">
+        <button class="button primary" id="add-activity" type="button"><span class="plus" aria-hidden="true">+</span><span data-text="addActivity">Add activity</span></button>
+        <button class="button glass-button" id="voice-entry" type="button"><span class="mic-icon" aria-hidden="true"><i></i></span><span data-text="voiceEntry">Voice entry</span></button>
+      </div>
     </div>
 
     <div class="section-head">
@@ -259,10 +301,13 @@
       <p id="activity-count" aria-live="polite"></p>
     </div>
     <div class="filters">
-      <div class="search">
-        <label class="sr-only" for="search" data-text="search">Search activities</label>
-        <span class="search-icon" aria-hidden="true"></span>
-        <input id="search" type="search" autocomplete="off" data-placeholder="search" placeholder="Search activities">
+      <div class="search-line">
+        <div class="search">
+          <label class="sr-only" for="search" data-text="search">Search activities</label>
+          <span class="search-icon" aria-hidden="true"></span>
+          <input id="search" type="search" autocomplete="off" data-placeholder="search" placeholder="Search activities">
+        </div>
+        <button class="button glass-button search-voice" id="voice-search" type="button" data-label="voiceSearch" aria-label="Voice search"><span class="mic-icon" aria-hidden="true"><i></i></span></button>
       </div>
       <label class="sr-only" for="category-filter" data-text="filterCategory">Filter by category</label>
       <select id="category-filter"></select>
@@ -292,6 +337,11 @@
     <button class="button close" type="button" data-close data-label="close" aria-label="Close">×</button>
   </div>
   <form id="editor-form" class="stack" novalidate>
+    <p id="voice-draft-hint" class="hint" data-text="voiceDraftHint" hidden>Review the draft and fill in any missing details before saving.</p>
+    <div id="voice-target-field" class="field" hidden>
+      <label for="voice-target" data-text="voiceTarget">Add to</label>
+      <select id="voice-target"></select>
+    </div>
     <div id="activity-fields" class="two-fields">
       <div class="field">
         <label for="name" data-text="name">Activity name</label>
@@ -328,6 +378,37 @@
     <div class="dialog-actions">
       <button class="button outline" type="button" data-close data-text="cancel">Cancel</button>
       <button class="button primary" type="submit" data-text="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="voice" aria-labelledby="voice-title">
+  <div class="dialog-top">
+    <h2 id="voice-title"></h2>
+    <button class="button close" type="button" data-close data-label="close" aria-label="Close">×</button>
+  </div>
+  <form id="voice-form" class="stack" novalidate>
+    <div class="field">
+      <label for="voice-language" data-text="voiceLanguage">Speaking language</label>
+      <select id="voice-language">
+        <option value="en" lang="en">English</option>
+        <option value="mr" lang="mr">मराठी</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </div>
+    <p class="hint" data-text="voicePrivacy">Voice uses on-device recognition when the browser provides it. A language pack may need internet to download.</p>
+    <div class="voice-actions">
+      <button id="start-listening" class="button outline" type="button"><span class="mic-icon" aria-hidden="true"><i></i></span><span id="listen-label" data-text="startListening">Start listening</span></button>
+      <button id="install-language" class="button outline" type="button" data-text="installLanguage" hidden>Download language pack</button>
+    </div>
+    <p id="voice-status" class="hint" role="status" hidden></p>
+    <div class="field">
+      <label for="voice-text" data-text="voiceText">Speak or type</label>
+      <textarea id="voice-text" maxlength="300" autocomplete="off"></textarea>
+    </div>
+    <div id="voice-answer" class="voice-answer" aria-live="polite" hidden></div>
+    <div class="dialog-actions">
+      <button class="button primary" id="voice-submit" type="submit"></button>
     </div>
   </form>
 </dialog>
@@ -384,6 +465,40 @@
 (() => {
 
   const messages = {
+    homeNavigation: ["Home", "मुख्य पान", "मुख्य पृष्ठ"],
+    voiceEntry: ["Voice entry", "आवाजातून नोंद", "बोलकर दर्ज करें"],
+    voiceSearch: ["Voice search", "आवाजातून शोध", "बोलकर खोजें"],
+    voiceLanguage: ["Speaking language", "बोलण्याची भाषा", "बोलने की भाषा"],
+    voicePrivacy: ["Voice uses on-device recognition when the browser provides it. A language pack may need internet to download.", "ब्राउझरमध्ये सुविधा असल्यास आवाजाची ओळख याच उपकरणावर होते. भाषेचा पॅक डाउनलोड करण्यासाठी इंटरनेट लागू शकते.", "ब्राउज़र में सुविधा होने पर आवाज़ की पहचान इसी डिवाइस पर होती है। भाषा पैक डाउनलोड करने के लिए इंटरनेट की ज़रूरत हो सकती है।"],
+    voiceText: ["Speak or type", "बोला किंवा लिहा", "बोलें या लिखें"],
+    entryExample: ["Today I serviced my bike and spent 800 rupees.", "आज माझ्या बाईकची सर्व्हिस केली, खर्च 800 रुपये.", "आज मैंने बाइक की सर्विस कराई, खर्च 800 रुपये।"],
+    queryExample: ["When did I last service my bike?", "माझ्या बाईकची सर्व्हिस शेवटची कधी केली?", "बाइक की सर्विस आख़िरी बार कब कराई थी?"],
+    startListening: ["Start listening", "ऐकणे सुरू करा", "सुनना शुरू करें"],
+    stopListening: ["Stop listening", "ऐकणे थांबवा", "सुनना बंद करें"],
+    checkingSpeech: ["Checking the browser’s language pack…", "ब्राउझरमध्ये भाषेचा पॅक तपासत आहे…", "ब्राउज़र का भाषा पैक जाँचा जा रहा है…"],
+    listening: ["Listening…", "ऐकत आहे…", "सुन रहा है…"],
+    speechUnavailable: ["On-device recognition is unavailable for this browser or language. You can type below.", "या ब्राउझरमध्ये किंवा भाषेत उपकरणावर आवाज ओळखण्याची सुविधा उपलब्ध नाही. खाली लिहा.", "इस ब्राउज़र या भाषा में डिवाइस पर आवाज़ पहचान उपलब्ध नहीं है। नीचे लिखें।"],
+    speechDenied: ["Microphone access was blocked. Check browser permissions or type below.", "मायक्रोफोनला परवानगी मिळाली नाही. ब्राउझरची परवानगी तपासा किंवा खाली लिहा.", "माइक्रोफ़ोन की अनुमति नहीं मिली। ब्राउज़र की अनुमति जाँचें या नीचे लिखें।"],
+    speechNone: ["No speech was heard. Try again or type below.", "आवाज ऐकू आला नाही. पुन्हा प्रयत्न करा किंवा खाली लिहा.", "कोई आवाज़ सुनाई नहीं दी। फिर कोशिश करें या नीचे लिखें।"],
+    speechFailed: ["Recognition did not complete. Check your microphone or type below.", "आवाज ओळखता आला नाही. मायक्रोफोन तपासा किंवा खाली लिहा.", "आवाज़ की पहचान पूरी नहीं हुई। माइक्रोफ़ोन जाँचें या नीचे लिखें।"],
+    speechReady: ["Check the transcript below.", "खालील मजकूर तपासा.", "नीचे लिखा पाठ जाँचें।"],
+    installLanguage: ["Download language pack", "भाषेचा पॅक डाउनलोड करा", "भाषा पैक डाउनलोड करें"],
+    packNeeded: ["This language pack needs to be downloaded first. Internet may be needed.", "आधी भाषेचा पॅक डाउनलोड करा. त्यासाठी इंटरनेट लागू शकते.", "पहले भाषा पैक डाउनलोड करें। इंटरनेट की ज़रूरत हो सकती है।"],
+    packDownloading: ["The browser is downloading the language pack. You can type while it finishes.", "ब्राउझर भाषेचा पॅक डाउनलोड करत आहे. तोपर्यंत तुम्ही लिहू शकता.", "ब्राउज़र भाषा पैक डाउनलोड कर रहा है। तब तक आप लिख सकते हैं।"],
+    packInstalled: ["Language pack is ready. Choose Start listening.", "भाषेचा पॅक तयार आहे. ऐकणे सुरू करा निवडा.", "भाषा पैक तैयार है। सुनना शुरू करें चुनें।"],
+    packFailed: ["The browser could not download the language pack. You can type below.", "भाषेचा पॅक डाउनलोड झाला नाही. खाली लिहा.", "भाषा पैक डाउनलोड नहीं हुआ। नीचे लिखें।"],
+    voiceEmpty: ["Say or enter a short description or question.", "कामाचे थोडक्यात वर्णन किंवा प्रश्न बोला किंवा लिहा.", "काम का छोटा विवरण या सवाल बोलें या लिखें।"],
+    reviewDraft: ["Review draft", "मसुदा तपासा", "मसौदा जाँचें"],
+    voiceDraftHint: ["Review the draft and fill in any missing details before saving.", "जतन करण्यापूर्वी मसुदा तपासा आणि राहिलेली माहिती भरा.", "सहेजने से पहले मसौदा जाँचें और छूटी जानकारी भरें।"],
+    voiceTarget: ["Add to", "नोंद कुठे जोडायची", "कहाँ जोड़ें"],
+    newActivity: ["New activity", "नवे काम", "नया काम"],
+    findAnswer: ["Find answer", "उत्तर शोधा", "जवाब खोजें"],
+    voiceNoMatch: ["No matching saved activity. Try using the name shown on its card.", "जुळणारे जतन केलेले काम सापडले नाही. कार्डवर दिसणारे नाव वापरून पहा.", "सहेजे हुए कामों में कोई मेल नहीं मिला। कार्ड पर दिख रहा नाम इस्तेमाल करें।"],
+    chooseActivity: ["Several saved activities match. Choose one.", "जतन केलेली अनेक कामे जुळली. एक निवडा.", "सहेजे हुए कई काम मिले। एक चुनें।"],
+    readAnswer: ["Read answer aloud", "उत्तर मोठ्याने वाचा", "जवाब बोलकर सुनाएँ"],
+    noLocalVoice: ["No on-device reading voice was found for the interface language.", "अॅपच्या भाषेसाठी उपकरणावर वाचनाचा आवाज सापडला नाही.", "ऐप की भाषा के लिए डिवाइस पर पढ़ने वाली आवाज़ नहीं मिली।"],
+    answerText: ["{name}. Last completed {date}. {elapsed}", "{name}. शेवटचे केले {date}. {elapsed}", "{name}। आख़िरी बार किया {date}। {elapsed}"],
+    answerNoDate: ["{name}. No date recorded.", "{name}. तारीख नोंदवलेली नाही.", "{name}। कोई तारीख दर्ज नहीं है।"],
     settings: ["Settings", "सेटिंग्ज", "सेटिंग्स"],
     homeTitle: ["When did you last do it?", "हे काम शेवटचे कधी केले?", "यह काम आख़िरी बार कब किया?"],
     homeIntro: ["Keep track of everyday tasks and find the date when you need it.", "रोजच्या कामांची नोंद ठेवा आणि गरज पडल्यावर तारीख शोधा.", "रोज़मर्रा के काम दर्ज करें और ज़रूरत पड़ने पर तारीख ढूँढें।"],
@@ -690,6 +805,12 @@
     return activity.completions.reduce((latest, entry) => entry.completedOn > latest ? entry.completedOn : latest, "");
   }
 
+  function elapsedLabel(date, day) {
+    const elapsed = (calendarDay(day) - calendarDay(date)) / dayInMillis;
+    const key = elapsed < 0 ? "futureDate" : elapsed === 0 ? "today" : elapsed === 1 ? "dayAgo" : "daysAgo";
+    return t(key, { count: number(elapsed) });
+  }
+
   function appendSummary(container, activity) {
     const latest = lastDate(activity);
     container.append(element("p", t("lastCompleted"), "metric"));
@@ -698,9 +819,7 @@
     } else {
       const date = element("time", dateLabel(latest), "date");
       date.dateTime = latest;
-      const elapsed = (calendarDay(currentDay) - calendarDay(latest)) / dayInMillis;
-      const elapsedKey = elapsed < 0 ? "futureDate" : elapsed === 0 ? "today" : elapsed === 1 ? "dayAgo" : "daysAgo";
-      container.append(date, element("p", t(elapsedKey, { count: number(elapsed) }), "elapsed"));
+      container.append(date, element("p", elapsedLabel(latest, currentDay), "elapsed"));
     }
     if (activity.nextDueOn) {
       const value = activity.nextDueOn;
@@ -846,28 +965,33 @@
     say(state.mode === "session" ? "updatedSession" : "saved");
   }
 
-  function openEditor(kind, completionId = null) {
+  function openEditor(kind, completionId = null, voiceDraft = null) {
     const activity = activityFor(activeId);
     const completion = activity?.completions.find((entry) => entry.id === completionId);
-    editorState = { kind, activityId: activity?.id, completionId };
+    editorState = { kind, activityId: activity?.id, completionId, voice: Boolean(voiceDraft) };
     const activityFields = kind !== "completion";
     const completionFields = kind !== "activity";
     const title = kind === "new" ? "addActivity" : kind === "activity" ? "editActivity" :
       completion ? "editCompletion" : "addCompletion";
 
     byId("editor-title").textContent = t(title);
+    byId("voice-draft-hint").hidden = !voiceDraft;
+    byId("voice-target-field").hidden = !voiceDraft || !state.data.activities.length;
+    const targetOptions = state.data.activities.map((item) => new Option(item.name + " · " + t(item.category), item.id));
+    byId("voice-target").replaceChildren(new Option(t("newActivity"), ""), ...targetOptions);
     byId("activity-fields").hidden = !activityFields;
     byId("completion-fields").hidden = !completionFields;
     byId("unknown-field").hidden = kind !== "new";
     byId("expense-field").hidden = !completionFields;
     byId("due-field").hidden = !activityFields;
-    byId("name").value = activity?.name ?? "";
+    byId("name").value = voiceDraft?.name ?? activity?.name ?? "";
     byId("category").value = activity?.category ?? "other";
     byId("next-due").value = activityFields ? activity?.nextDueOn ?? "" : "";
-    byId("completed-on").value = completion?.completedOn ?? today();
+    byId("completed-on").value = voiceDraft ? voiceDraft.completedOn : completion?.completedOn ?? today();
     byId("completed-on").max = today();
     byId("unknown-date").checked = false;
-    byId("expense").value = completion?.expensePaise != null ? (completion.expensePaise / 100).toFixed(2) : "";
+    const expensePaise = voiceDraft?.expensePaise ?? completion?.expensePaise;
+    byId("expense").value = expensePaise != null ? (expensePaise / 100).toFixed(2) : "";
     byId("optional-fields").open = Boolean(byId("expense").value || byId("next-due").value);
     syncUnknownDate();
     showError(byId("editor-error"));
@@ -881,9 +1005,20 @@
     byId("expense").disabled = unknown;
   }
 
+  const voiceTarget = () => editorState.voice ? byId("voice-target").value : "";
+
+  function updateVoiceTarget() {
+    const existing = Boolean(voiceTarget());
+    byId("activity-fields").hidden = existing;
+    byId("due-field").hidden = existing;
+    byId("unknown-field").hidden = existing;
+    if (existing) byId("unknown-date").checked = false;
+    syncUnknownDate();
+  }
+
   function editorValues() {
     const { kind } = editorState;
-    const activity = kind === "completion" ? null : {
+    const activity = kind === "completion" || voiceTarget() ? null : {
       name: byId("name").value.trim(),
       category: byId("category").value,
       nextDueOn: byId("next-due").value || null,
@@ -922,13 +1057,13 @@
 
     const { kind, activityId, completionId } = editorState;
     const next = copy(state.data);
-    let target = activityId;
-    if (kind === "new") {
+    let target = voiceTarget() || activityId;
+    if (kind === "new" && !target) {
       target = newId();
       const completions = values.entry ? [{ id: newId(), ...values.entry }] : [];
       next.activities.push({ id: target, ...values.activity, completions });
     } else {
-      const activity = next.activities.find((item) => item.id === activityId);
+      const activity = next.activities.find((item) => item.id === target);
       if (kind === "activity") Object.assign(activity, values.activity);
       else if (completionId) {
         Object.assign(activity.completions.find((entry) => entry.id === completionId), values.entry);
@@ -1105,6 +1240,400 @@
     }
   }
 
+
+  const numberWords = {
+    zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
+    ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17,
+    eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+    शून्य: 0, एक: 1, दोन: 2, दो: 2, तीन: 3, चार: 4, पाच: 5, पाँच: 5, पांच: 5, सहा: 6, छह: 6,
+    सात: 7, आठ: 8, नऊ: 9, नौ: 9, दहा: 10, दस: 10,
+    शंभर: 100, दोनशे: 200, तीनशे: 300, चारशे: 400, पाचशे: 500,
+    सहाशे: 600, सातशे: 700, आठशे: 800, नऊशे: 900,
+  };
+  const expenseMarkers = "spent|paid|cost(?: me)?|expense|खर्च(?: झाला| हुआ)?|लागत";
+  const rupees = "rupees?|inr|रुपये|रुपए|रुपया";
+
+  function arabicDigits(text) {
+    return text.replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966));
+  }
+
+  function amountFromSpeech(text) {
+    const amount = text.toLowerCase().trim();
+    if (/^\d/.test(amount)) {
+      if (amount.includes(",") && !/^(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})(?:\.\d{1,2})?$/.test(amount)) return NaN;
+      return parseExpense(amount.replace(/,/g, ""));
+    }
+
+    const words = amount.split(/[\s-]+/);
+    const unit = numberWords[words[0]];
+    if (words.length === 1) return Number.isInteger(unit) ? unit * 100 : NaN;
+    if (unit > 0 && unit <= 9 && ["hundred", "सौ"].includes(words[1])) {
+      if (words[2] === "and") words.splice(2, 1);
+      const extra = words.length === 2 ? 0 : amountFromSpeech(words.slice(2).join(" "));
+      if (extra >= 0 && extra < 10000) return unit * 10000 + extra;
+    }
+    const end = numberWords[words[1]];
+    if (words.length === 2 && unit >= 20 && unit <= 90 && unit % 10 === 0 && end > 0 && end < 10) {
+      return (unit + end) * 100;
+    }
+    return NaN;
+  }
+
+  function removeSpokenExpense(text, amounts) {
+    const word = "(?:" + [...Object.keys(numberWords), "hundred", "सौ", "and"].join("|") + ")";
+    const value = "(?:[0-9]+(?:[.,][0-9]+)*|" + word + "(?:[ -]+" + word + "){0,5})";
+    const expression = new RegExp("(^|[^\\p{L}\\p{M}\\p{N}₹+\\-.,])(?:(?:₹|" + expenseMarkers + ")\\s*:?\\s*₹?\\s*(" +
+      value + ")(?:\\s*(?:" + rupees + "))?|(" + value + ")\\s*(?:" + rupees + "))(?=$|[\\s,;.!?।])", "giu");
+    return text.replace(expression, (_, before, afterMarker, beforeCurrency) => {
+      amounts.push(amountFromSpeech(afterMarker ?? beforeCurrency));
+      return before;
+    }).replace(new RegExp("[,;।]\\s*(?:" + expenseMarkers + "|₹)(?=$|\\s).*", "iu"), "");
+  }
+
+  const spokenMonths = [
+    ["january", "jan", "जानेवारी", "जनवरी"],
+    ["february", "feb", "फेब्रुवारी", "फरवरी", "फ़रवरी"],
+    ["march", "mar", "मार्च"], ["april", "apr", "एप्रिल", "अप्रैल"],
+    ["may", "मे", "मई"], ["june", "jun", "जून"], ["july", "jul", "जुलै", "जुलाई"],
+    ["august", "aug", "ऑगस्ट", "अगस्त"], ["september", "sep", "सप्टेंबर", "सितंबर", "सितम्बर"],
+    ["october", "oct", "ऑक्टोबर", "अक्टूबर"], ["november", "nov", "नोव्हेंबर", "नवंबर", "नवम्बर"],
+    ["december", "dec", "डिसेंबर", "दिसंबर", "दिसम्बर"],
+  ];
+  const monthNumber = new Map(spokenMonths.flatMap((names, index) =>
+    names.map((name) => [name.normalize("NFKC"), String(index + 1).padStart(2, "0")]),
+  ));
+  const relativeDays = new Map([
+    ["today", 0], ["yesterday", 1], ["the day before yesterday", 2], ["day before yesterday", 2],
+    ["आज", 0], ["काल", 1], ["परवा", null], ["बीते कल", 1], ["कल", null], ["परसों", null],
+    ["tomorrow", null], ["उद्या", null], ["आने वाले कल", null],
+  ]);
+
+  function removeMention(text, expression, capture) {
+    const pattern = new RegExp("(^|[^\\p{L}\\p{M}\\p{N}])(?:" + expression + ")(?=$|[^\\p{L}\\p{M}\\p{N}])", "giu");
+    return text.replace(pattern, (match, prefix, ...groups) => {
+      capture(...groups.slice(0, -2));
+      return prefix;
+    });
+  }
+
+  function removeSpokenDate(text, dates, now) {
+    const dateText = (year, month, day) => [year, month.padStart(2, "0"), day.padStart(2, "0")].join("-");
+    text = removeMention(text, "(\\d{4})-(\\d{1,2})-(\\d{1,2})", (...args) => dates.push(dateText(...args)));
+    text = removeMention(text, "(\\d{1,2})[/-](\\d{1,2})[/-](\\d{4})",
+      (day, month, year) => dates.push(dateText(year, month, day)));
+    const month = "(" + [...monthNumber.keys()].join("|") + ")";
+    text = removeMention(text, "(\\d{1,2})(?:st|nd|rd|th)?\\s+" + month + "[, ]+(\\d{4})",
+      (day, name, year) => dates.push(dateText(year, monthNumber.get(name.toLowerCase()), day)));
+    text = removeMention(text, month + "\\s+(\\d{1,2})(?:st|nd|rd|th)?[, ]+(\\d{4})",
+      (name, day, year) => dates.push(dateText(year, monthNumber.get(name.toLowerCase()), day)));
+    return removeMention(text, "(" + [...relativeDays.keys()].join("|") + ")", (name) => {
+      const offset = relativeDays.get(name.toLowerCase());
+      dates.push(offset === null ? null : new Date(calendarDay(now).getTime() - offset * dayInMillis).toISOString().slice(0, 10));
+    });
+  }
+
+  function parseVoiceDraft(transcript, now = today()) {
+    const dates = [];
+    const amounts = [];
+    let name = arabicDigits(transcript.normalize("NFKC")).replace(/\s+/gu, " ").trim();
+    name = removeSpokenExpense(name, amounts);
+    name = removeSpokenDate(name, dates, now);
+    name = name.replace(/^[\s,;.!?।:]+|[\s,;.!?।:]+$/gu, "").replace(/\s+/gu, " ");
+    const opening = /^(?:i|we|my|our|log|record|on|for|and|माझ्या|माझी|माझे|मी|आम्ही|मैंने|मैं|मेरी|मेरे|हमने)\s+/iu;
+    const closing = /\s+(?:on|for|and|done|केली|केलं|केले|केला|झाली|झाले|केली होती|की थी|कराई थी|करवाया था|किया था|कराई|करवाया|किया|की)$/iu;
+    while (opening.test(name)) name = name.replace(opening, "");
+    while (closing.test(name)) name = name.replace(closing, "");
+    name = name.replace(/^[\s,;.!?।:]+|[\s,;.!?।:]+$/gu, "");
+    if (!/[\p{L}\p{N}]/u.test(name) || !validName(name) || /^(?:i|we|did|logged|record|मी|आम्ही|केली|केले|मैं|मैंने|किया)$/iu.test(name)) name = "";
+
+    const date = dates[0];
+    const amount = amounts[0];
+    return {
+      name,
+      completedOn: date && dates.every((value) => value === date) && calendarDay(date) && date <= now ? date : "",
+      expensePaise: Number.isSafeInteger(amount) && amounts.every((value) => value === amount) ? amount : null,
+    };
+  }
+
+  const questionWords = new Set((
+    "when what was is did do has have i my our the a an to on of last get got done how many days ago since tell me " +
+    "कधी केव्हा शेवटचे शेवटची शेवटचा मागच्या वेळेस तारखेला तारीख दिवस किती झाले माझ्या माझी माझे मी केली केले केला झालं झाली होते होती का " +
+    "कब आखिरी आख़िरी पिछली पिछले बार कितने दिन हुए किया की का के कराई करवाया कराया थी था मेरी मेरा मेरे मैंने तारीख बताओ"
+  ).normalize("NFKC").split(" "));
+  const searchAliases = new Map([
+    ["bike", "bike bikes motorcycle बाइक बाईक बाइकची बाईकची बाइकचा बाईकचा दुचाकी दुचाकीची"],
+    ["service", "service serviced servicing सर्विस सर्व्हिस सर्विसिंग सर्व्हिसिंग सर्व्हिसची सर्विसची"],
+    ["bill", "bill bills बिल बिले बिलाचा"],
+    ["water", "water पानी पानीका पाणी पाण्याचा पाण्याच्या"],
+    ["filter", "filter filters फिल्टर फ़िल्टर फिल्टरचा"],
+  ].flatMap(([canonical, names]) => names.normalize("NFKC").split(" ").map((name) => [name, canonical])));
+
+  function voiceTokens(text) {
+    const words = folded(text).match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+    return new Set(words.filter((word) => !questionWords.has(word)).map((word) => searchAliases.get(word) ?? word));
+  }
+
+  function matchVoiceQuery(query, activities) {
+    const exact = activities.filter((activity) => folded(activity.name) === folded(query.trim()));
+    if (exact.length) return exact;
+    const tokens = [...voiceTokens(query)];
+    if (!tokens.length) return [];
+    const matches = activities.map((activity) => ({ activity, words: voiceTokens(activity.name) }))
+      .filter(({ words }) => tokens.every((token) => words.has(token)));
+    const closest = Math.min(...matches.map(({ words }) => words.size));
+    return matches.filter(({ words }) => words.size === closest).map(({ activity }) => activity);
+  }
+
+
+  let voiceMode;
+  let speechRequest = 0;
+  let recognition = null;
+  const speechLocale = () => byId("voice-language").value + "-IN";
+  const speechType = () => window.SpeechRecognition || window.webkitSpeechRecognition;
+  const speechOptions = () => ({ langs: [speechLocale()], processLocally: true });
+
+  function voiceStatus(key) {
+    const status = byId("voice-status");
+    status.textContent = key ? t(key) : "";
+    status.hidden = !key;
+  }
+
+  function listeningButton(listening) {
+    byId("listen-label").textContent = t(listening ? "stopListening" : "startListening");
+    byId("start-listening").setAttribute("aria-pressed", String(listening));
+  }
+
+  function cancelSpeech() {
+    speechRequest += 1;
+    const active = recognition;
+    recognition = null;
+    if (active) active.abort();
+    window.speechSynthesis?.cancel();
+    byId("start-listening").disabled = false;
+    byId("install-language").hidden = true;
+    listeningButton(false);
+  }
+
+  function clearVoiceAnswer() {
+    window.speechSynthesis?.cancel();
+    byId("voice-answer").hidden = true;
+    byId("voice-answer").replaceChildren();
+  }
+
+  function exampleForVoice() {
+    const key = voiceMode === "entry" ? "entryExample" : "queryExample";
+    byId("voice-text").placeholder = messages[key][locales.indexOf(byId("voice-language").value)];
+  }
+
+  function openVoice(mode) {
+    cancelSpeech();
+    clearVoiceAnswer();
+    voiceMode = mode;
+    byId("voice-title").textContent = t(mode === "entry" ? "voiceEntry" : "voiceSearch");
+    byId("voice-submit").textContent = t(mode === "entry" ? "reviewDraft" : "findAnswer");
+    byId("voice-language").value = language;
+    byId("voice-text").value = "";
+    exampleForVoice();
+    voiceStatus();
+    byId("voice").showModal();
+  }
+
+  async function startListening() {
+    if (recognition) {
+      recognition.stop();
+      return;
+    }
+    const Speech = speechType();
+    if (!Speech || !("processLocally" in Speech.prototype) || typeof Speech.available !== "function") {
+      voiceStatus("speechUnavailable");
+      return;
+    }
+
+    const request = ++speechRequest;
+    const options = speechOptions();
+    const start = byId("start-listening");
+    const install = byId("install-language");
+    start.disabled = true;
+    install.hidden = true;
+    voiceStatus("checkingSpeech");
+    try {
+      const availability = await Speech.available(options);
+      if (request !== speechRequest) return;
+      if (availability !== "available") {
+        const downloadable = availability === "downloadable" && typeof Speech.install === "function";
+        install.hidden = !downloadable;
+        voiceStatus(downloadable ? "packNeeded" : availability === "downloading" ? "packDownloading" : "speechUnavailable");
+        return;
+      }
+
+      const current = new Speech();
+      current.lang = options.langs[0];
+      current.processLocally = true;
+      current.continuous = false;
+      current.interimResults = false;
+      current.maxAlternatives = 1;
+      let handled = false;
+      current.onstart = () => {
+        if (request === speechRequest && !handled) voiceStatus("listening");
+      };
+      current.onresult = (event) => {
+        if (request !== speechRequest) return;
+        const result = event.results[event.resultIndex];
+        if (!result?.isFinal) return;
+        const text = result[0].transcript.trim();
+        handled = true;
+        if (!text) {
+          voiceStatus("speechNone");
+          return;
+        }
+        clearVoiceAnswer();
+        byId("voice-text").value = text.slice(0, 300);
+        voiceStatus("speechReady");
+      };
+      current.onerror = ({ error }) => {
+        if (request !== speechRequest) return;
+        handled = true;
+        const message = {
+          "not-allowed": "speechDenied", "no-speech": "speechNone",
+          "service-not-allowed": "speechUnavailable", "language-not-supported": "speechUnavailable",
+        }[error];
+        voiceStatus(message ?? "speechFailed");
+      };
+      current.onend = () => {
+        if (request !== speechRequest) return;
+        recognition = null;
+        listeningButton(false);
+        if (!handled) voiceStatus("speechNone");
+      };
+      window.speechSynthesis?.cancel();
+      recognition = current;
+      listeningButton(true);
+      current.start();
+    } catch (error) {
+      if (request !== speechRequest) return;
+      recognition = null;
+      listeningButton(false);
+      voiceStatus(error.name === "NotAllowedError" ? "speechDenied" : "speechUnavailable");
+    } finally {
+      if (request === speechRequest) start.disabled = false;
+    }
+  }
+
+  async function installSpeechPack() {
+    const install = byId("install-language");
+    const Speech = speechType();
+    if (install.hidden || typeof Speech?.install !== "function") return;
+    const request = ++speechRequest;
+    install.hidden = true;
+    byId("start-listening").disabled = true;
+    voiceStatus("packDownloading");
+    try {
+      const ready = await Speech.install(speechOptions());
+      if (request === speechRequest) voiceStatus(ready ? "packInstalled" : "packFailed");
+    } catch {
+      if (request === speechRequest) voiceStatus("packFailed");
+    } finally {
+      if (request === speechRequest) byId("start-listening").disabled = false;
+    }
+  }
+
+  function speakAnswer(text) {
+    const engine = window.speechSynthesis;
+    const local = engine?.getVoices().filter((voice) => voice.localService);
+    const voice = local?.find((item) => item.lang.toLowerCase() === intlLocale().toLowerCase()) ??
+      local?.find((item) => item.lang.toLowerCase().split("-")[0] === language);
+    if (!voice || typeof window.SpeechSynthesisUtterance !== "function") {
+      voiceStatus("noLocalVoice");
+      return;
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.onerror = () => {
+      if (byId("voice").open && byId("voice-answer").contains(document.activeElement)) voiceStatus("noLocalVoice");
+    };
+    engine.cancel();
+    engine.speak(utterance);
+  }
+
+  function showVoiceAnswer(activity) {
+    const panel = byId("voice-answer");
+    const latest = lastDate(activity);
+    const title = element("h3", activity.name);
+    const date = element(latest ? "time" : "p", latest ? dateLabel(latest) : t("noDate"), latest ? "date" : "hint");
+    let spoken = t("answerNoDate", { name: activity.name });
+    panel.replaceChildren(title);
+    if (latest) {
+      date.dateTime = latest;
+      const elapsed = elapsedLabel(latest, today());
+      spoken = t("answerText", { name: activity.name, date: date.textContent, elapsed });
+      panel.append(element("p", t("lastCompleted"), "metric"), date, element("p", elapsed, "elapsed"));
+    } else {
+      panel.append(date);
+    }
+    if (window.speechSynthesis) panel.append(button("readAnswer", () => speakAnswer(spoken), "outline"));
+    panel.hidden = false;
+  }
+
+  function submitVoice(event) {
+    event.preventDefault();
+    const transcript = byId("voice-text").value.trim();
+    if (!transcript) {
+      voiceStatus("voiceEmpty");
+      byId("voice-text").focus();
+      return;
+    }
+    cancelSpeech();
+    voiceStatus();
+    clearVoiceAnswer();
+    if (voiceMode === "entry") {
+      byId("voice").close();
+      openEditor("new", null, parseVoiceDraft(transcript));
+      return;
+    }
+
+    const matches = matchVoiceQuery(transcript, state.data.activities);
+    if (matches.length === 1) {
+      showVoiceAnswer(matches[0]);
+      return;
+    }
+    const panel = byId("voice-answer");
+    panel.append(element("p", t(matches.length ? "chooseActivity" : "voiceNoMatch"), "hint"));
+    if (matches.length) {
+      const choices = element("div", "", "voice-choices");
+      for (const activity of matches) {
+        const option = button("chooseActivity", () => showVoiceAnswer(activity), "outline");
+        option.textContent = activity.name + " · " + t(activity.category);
+        choices.append(option);
+      }
+      panel.append(choices);
+    }
+    panel.hidden = false;
+  }
+
+  byId("home-link").addEventListener("click", () => {
+    activeId = null;
+    showError(byId("page-error"));
+    render();
+    window.scrollTo(0, 0);
+  });
+  byId("voice-entry").addEventListener("click", () => openVoice("entry"));
+  byId("voice-search").addEventListener("click", () => openVoice("search"));
+  byId("voice-form").addEventListener("submit", submitVoice);
+  byId("voice").addEventListener("close", () => {
+    cancelSpeech();
+    clearVoiceAnswer();
+    byId("voice-text").value = "";
+  });
+  byId("voice-language").addEventListener("change", () => {
+    cancelSpeech();
+    voiceStatus();
+    exampleForVoice();
+  });
+  byId("voice-text").addEventListener("input", clearVoiceAnswer);
+  byId("start-listening").addEventListener("click", startListening);
+  byId("install-language").addEventListener("click", installSpeechPack);
+  byId("voice-target").addEventListener("change", updateVoiceTarget);
   byId("settings-open").addEventListener("click", openSettings);
   byId("storage-action").addEventListener("click", storageAction);
   byId("search").addEventListener("input", renderHome);

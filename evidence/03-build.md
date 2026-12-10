@@ -42,3 +42,29 @@ Headless Chromium `156.0.8078.79` on Debian 13 was driven through Playwright. Th
 | Codex settings | Used the managed Cloud workspace, shell, Python, Node, Playwright, Cloud Browser and GitHub tools. Exact model ID, reasoning effort, sampling settings and generation limits were not visible. |
 
 The physical phone and direct-file checks remain open. Stage 4 awaits approval.
+
+## Stage 3 design and voice enhancement
+
+**Baseline** · Verified `main` at `ee375ee4d0d8ee03ea8a0e073a0b25329e47f893`. Stage 3 PR #3 was merged. Created the separate `stage-3-glass-voice` branch for the requested enhancement.
+
+### Decisions
+
+- The standalone file uses original branding, native gradients and light reflections on frosted surfaces, a floating header, and short interactions that honor reduced motion. Form control outlines were strengthened after checking the redesigned palette. There are no external visual resources.
+- **Voice entry** and **Voice search** accept typed text even when device speech is unavailable. The speaking language is selectable independently of the interface. The app asks the browser to start microphone capture only after **Start listening** and an on-device availability check. Recognition requires `processLocally` and an available browser language pack. Pack installation is a separate action and may require internet access. Playback uses voices flagged as local by the browser. The app includes no speech provider integration, audio recording storage, or transcript history. [MDN Web Speech API guide](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API) · [MDN local speech voices](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService)
+- A rules-based draft recognizes common dates and INR amounts in English, Marathi and Hindi. Fixtures included the Marathi bike-service example with digits and separate examples with number words. Conflicting dates or amounts stay blank. Hindi `कल` is ambiguous without additional context. Users can edit the draft, choose a saved activity or create a new one, and commit only with **Save**. The app keeps the original storage key and schema version.
+- Voice questions match the names of stored activities, with a small set of equivalent terms for common tasks. The latest date and days elapsed come from the matched activity history. Multiple matches require a selection and an unmatched question shows no date or invented record.
+
+### Observed enhancement checks
+
+| Area | Result |
+| --- | --- |
+| Native capability probe | Chromium `156.0.8078.79` on Debian 13 exposed recognition, `processLocally`, `available()` and `install()` over loopback. The on-device query returned `unavailable` for `mr-IN` and `downloadable` for `hi-IN` and `en-IN`. The voice list had no local playback voices in this probe. No pack was installed and no native speech recognition or native playback result was observed. Results are specific to this environment. |
+| Voice simulation and typed fallback | Playwright supplied synthetic recognition transcripts and simulated permission denial, availability and language-pack responses. Checked a Marathi spoken transcript with a confirmed, edited date and amount, English and Hindi draft parsing, cancellation, adding to an existing activity, ambiguity, no-match, latest date and days elapsed, and selection of a local voice for readout. Also checked entry through the typed fallback with the loaded page offline and the speech API absent. |
+| Core regression and backup | Reran the original core, date, localization, storage failure and JSON checks. A snapshot made by the original Stage 3 app loaded without rewriting its bytes. A real JSON file downloaded from the original app restored to the same snapshot in a fresh profile. |
+| Layout, contrast and network | Reviewed desktop and 320 CSS-pixel screenshots. Checked form focus, overflow and reduced-motion behavior in Chromium emulation. Calculated contrast for representative palette pairs, including muted text (5.45:1), primary button text (5.02:1) and control borders (3.58:1). The core regression received 13 document requests with no extra app requests. The voice simulation had no extra app requests or uncaught page errors. These checks are preliminary rather than a full accessibility audit. |
+| Corrections during testing | The first Marathi fixture left a currency suffix in the draft name. Grouped currency alternatives so the full expense clause is removed, then reran the three-language fixtures. Scoped a regression locator to the existing language selector after adding a second language control. |
+| Preview and device limits | The updated preview matched the edited file byte for byte and opened in shared Cloud Chrome. Physical Android/iPhone, direct-file voice availability and offline native speech remain unverified. There were no user sessions or feedback. |
+
+For these checks, Codex used the shell, Node, Git, Playwright, Chromium, the shared Cloud Browser and the GitHub connector. Ran `python3 -u check-regression.py`, `python3 -u check-voice.py` and `python3 -u check-compat.py` in the scratch workspace. A Node script syntax-checked the inline code and verified 115 three-language keys, matching placeholders, unique static IDs and embedded resources. Used `git diff --check` and served the preview on a loopback-only port. Exact model version and reasoning/sampling settings remain unobserved.
+
+Stage 4 awaits approval.
