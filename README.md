@@ -19,7 +19,7 @@ The Liquid Glass interface uses native CSS for frosted cards, soft gradients, tr
 
 ## Download and open
 
-1. Under **Assets** on GitHub, download **whenlast.html** or **whenlast-v1.0.0.zip**. The ZIP also includes the guide and release notes. The assets become public when the release is published. [GitHub Releases](https://github.com/mrtechnorepairshop/whenlast-ai/releases)
+1. Under **Assets** on GitHub, download **whenlast.html** or **whenlast-v1.0.0.zip**. The ZIP also includes the guide and release notes. [GitHub Release v1.0.0](https://github.com/mrtechnorepairshop/whenlast-ai/releases/tag/v1.0.0)
 2. If you chose the ZIP, extract it first. Open **whenlast.html** in a desktop browser that allows local HTML files and JavaScript.
 3. Select **Add activity**, enter a name such as **Bike service**, choose the date and category, then select **Save**.
 4. Find it with **Search activities** or the category filter. Use **View history** to see or edit past completions.

@@ -1,5 +1,6 @@
 from copy import deepcopy
 import json
+from os import environ
 from subprocess import CalledProcessError, check_output
 from tempfile import TemporaryDirectory
 import unittest
@@ -233,19 +234,37 @@ class DataTests(BrowserCase):
         page = context.new_page()
         page.clock.set_fixed_time(TODAY)
         uri = (ROOT / "whenlast.html").as_uri()
+        require_file = environ.get("WHENLAST_REQUIRE_FILE_TEST") == "1"
         try:
             page.goto(uri, timeout=5000)
         except Error as error:
-            if "ERR_BLOCKED_BY_ADMINISTRATOR" in str(error):
+            if not require_file and "ERR_BLOCKED_BY_ADMINISTRATOR" in str(error):
                 self.skipTest("Managed Chromium policy blocks the direct file URL")
             raise
         expect(page.locator("#add-activity")).to_be_visible()
         if page.locator("#storage-notice").is_visible():
-            self.skipTest("Direct file opened, but this browser blocks local persistence for it")
+            problem = "Direct file opened, but this browser blocks local persistence for it"
+            if require_file:
+                self.fail(problem)
+            self.skipTest(problem)
         self.open_editor(page, "Direct offline activity")
         self.save(page)
         page.reload()
         expect(page.locator(".card h3")).to_have_text("Direct offline activity")
+        original = self.data(page)
+        self.settings(page)
+        backup = self.backup_bytes(page)
+        self.assertEqual(json.loads(backup), original)
+
+        fresh = self.context(offline=True).new_page()
+        fresh.goto(uri)
+        expect(fresh.locator(".card")).to_have_count(0)
+        self.settings(fresh)
+        self.import_backup(fresh, backup)
+        expect(fresh.locator("#restore-counts")).to_have_text("Backup: 1 activities, 1 entries")
+        fresh.locator("#apply-restore").click()
+        expect(fresh.locator(".card h3")).to_have_text("Direct offline activity")
+        self.assertEqual(self.data(fresh), original)
 
 
 if __name__ == "__main__":
