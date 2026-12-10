@@ -23,4 +23,16 @@ Use **Settings → Back up JSON** before moving or replacing the HTML file or cl
 
 If the browser blocks storage, **Use with JSON backup** lets you work for the current session. Download a backup after changes and restore it next time. Browser file opening and download behavior vary by platform.
 
-[Development plan](PLAN.md) · [Build evidence](evidence/03-build.md)
+## Run the browser tests
+
+From a repository checkout, use Python 3 and Playwright. These are development tools. The app itself runs from its HTML file.
+
+```sh
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install chromium
+python3 -B -m unittest discover -s tests -v
+```
+
+The tests use an installed `chromium` executable when found. Set `WHENLAST_CHROMIUM` to select a specific executable. The suite uses synthetic data in separate browser profiles. The direct-file case reports a skip if browser policy blocks local files. The compatibility case uses Git history from the original build.
+
+[Development plan](PLAN.md) · [Build evidence](evidence/03-build.md) · [Stage 4 test report](evidence/04-test.md)
