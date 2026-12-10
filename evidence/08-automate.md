@@ -25,6 +25,8 @@ Before editing, `git ls-tree -r --name-only origin/main -- .github` and `gh work
 | Managed Cloud browser suite | 34 passed, 0 failed, 1 skipped across 35 cases in 74.652 seconds. The managed Chromium policy blocked direct `file://` navigation. |
 | GitHub-hosted PR workflow | 35 passed, 0 failed, 0 skipped in 75.982 seconds on Chromium 158.0.8127.0. The direct offline file and Stage 3 backup cases passed. Script and package checks passed, and the runner uploaded the `whenlast-checked` artifact. [Successful PR run and artifact](https://github.com/mrtechnorepairshop/whenlast-ai/actions/runs/48556720332) |
 
+The follow-up run at `b9e6cd0` also passed all 35 cases in 69.725 seconds. GitHub reported that the v4 artifact action was using a deprecated Node 20 declaration. The workflow pins official `upload-artifact` v6, whose action metadata declares Node 24. [Follow-up run and annotation](https://github.com/mrtechnorepairshop/whenlast-ai/actions/runs/48557378034)
+
 ## Commands and Codex capabilities
 
 | Work | Commands or tool capabilities used |
