@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>WHENLAST AI</title>
+<style>
+  :root {
+    font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", sans-serif;
+    color: #192e25;
+    background: #f7f6f0;
+    --ink: #192e25;
+    --muted: #526259;
+    --line: #d9ded4;
+    --paper: #fffef9;
+    --green: #214c3c;
+    --dark: #122e24;
+    --gold: #f5cb79;
+    --red: #8a3828;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-width: 0; }
+  h1, h2, h3, p { margin: 0; }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible {
+    outline: 3px solid #40795e;
+    outline-offset: 3px;
+  }
+
+  .wrap { width: min(100% - 2rem, 69rem); margin-inline: auto; }
+  .mast { border-bottom: 1px solid var(--line); }
+  .mast-inner { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+  .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 790; letter-spacing: .015em; }
+  .mark, .clock { display: grid; place-items: center; flex: none; }
+  .mark { width: 2.1rem; height: 2.1rem; border-radius: .75rem; color: var(--gold); background: var(--dark); }
+  .clock::before {
+    content: ""; width: 1em; height: 1em; border: 1.5px solid currentColor; border-radius: 50%;
+  }
+  .clock::after {
+    content: ""; grid-area: 1 / 1; width: .27em; height: .38em;
+    border-left: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: translate(.09em, -.11em);
+  }
+  .clock::before { grid-area: 1 / 1; }
+
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+    min-height: 2.75rem; padding: .55rem .9rem; border: 1px solid transparent;
+    border-radius: .65rem; background: transparent; color: var(--green);
+    font-size: .9rem; font-weight: 680; line-height: 1.35; text-align: center;
+  }
+  .button:hover { background: #edf1ea; }
+  .button.outline { border-color: var(--line); background: var(--paper); }
+  .button.outline:hover { background: #edf1ea; }
+  .button.primary { background: var(--green); color: #fff; }
+  .button.primary:hover { background: #163d2d; }
+  .button.gold { color: #232e21; background: var(--gold); }
+  .button.gold:hover { background: #ffda91; }
+  .button.danger { color: var(--red); }
+  .button.danger:hover { background: #faebe5; }
+  .button:disabled { color: var(--muted); background: #eff1eb; }
+  .plus { font-size: 1.28rem; line-height: 1; font-weight: 500; }
+  .settings-icon { position: relative; width: 1rem; height: 1rem; flex: none; }
+  .settings-icon::before, .settings-icon::after {
+    content: ""; position: absolute; inset-inline: 1px; height: 1.5px; background: currentColor;
+  }
+  .settings-icon::before { top: .29rem; }
+  .settings-icon::after { bottom: .29rem; }
+  .settings-icon i {
+    position: absolute; z-index: 1; width: .29rem; height: .29rem; border: 1.5px solid currentColor;
+    border-radius: 50%; background: var(--paper); left: .24rem; top: .19rem;
+  }
+  .settings-icon i + i { left: auto; right: .24rem; top: auto; bottom: .19rem; }
+
+  main.wrap { padding-block: 1.4rem 3rem; }
+  .notice {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .9rem;
+    margin-bottom: 1rem; padding: .7rem .85rem; border: 1px solid #e4cc9e;
+    border-radius: .75rem; background: #fff2d6; color: #5f4726; font-size: .9rem;
+  }
+  .notice p { flex: 1 1 16rem; }
+  .notice .button { flex-shrink: 0; }
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden; display: grid; gap: .6rem;
+    min-height: 14rem; align-content: center; justify-items: start; padding: 1.6rem 1.2rem;
+    border-radius: 1.15rem; background: var(--dark); color: #fffaf0;
+  }
+  .hero::before {
+    content: ""; position: absolute; z-index: -1; inset: 0;
+    background: radial-gradient(ellipse at 100% 25%, #315e48 0, transparent 58%);
+  }
+  .orbit {
+    position: absolute; z-index: -1; width: 26rem; height: 26rem; border: 1px solid #a9c0a64a;
+    border-radius: 50%; right: -14rem; top: 50%; transform: translateY(-50%); opacity: .65;
+    box-shadow: 0 0 0 1.9rem #c8d6b012, 0 0 0 4rem #c8d6b015, inset 0 0 0 2.15rem #c8d6b00d;
+  }
+  .orbit::before {
+    content: ""; position: absolute; inset: 4.2rem; border: 1px solid #b6cdb64d; border-radius: 50%;
+  }
+  .orbit::after {
+    content: ""; position: absolute; width: .65rem; height: .65rem; border-radius: 50%; background: var(--gold);
+    top: 3.2rem; left: 4.3rem; box-shadow: 0 0 0 .35rem #f5cb7930;
+  }
+  .hero-date { color: #dbebcd; font-size: .84rem; font-weight: 650; }
+  .hero h1, .section-head h2, .empty h3, .detail-title, dialog h2 {
+    font-family: Georgia, "Noto Serif Devanagari", serif; font-weight: 500; line-height: 1.13;
+  }
+  .hero h1 { font-size: clamp(2.1rem, 5.5vw, 4.05rem); letter-spacing: -.04em; overflow-wrap: anywhere; }
+  :lang(mr) .hero h1, :lang(hi) .hero h1 { letter-spacing: 0; line-height: 1.2; }
+  .hero > p:not(.hero-date) { max-width: 35ch; color: #e5eddc; font-size: .96rem; }
+  .hero .button { margin-top: .38rem; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: .7rem; margin: 1.75rem 0 .85rem; }
+  .section-head h2 { font-size: clamp(1.55rem, 3vw, 2.05rem); }
+  .section-head p { color: var(--muted); flex: none; font-size: .86rem; }
+
+  .filters { display: grid; gap: .65rem; margin-bottom: 1rem; }
+  .field { display: grid; gap: .32rem; align-content: start; min-width: 0; }
+  .field label, .field-label { color: var(--ink); font-size: .9rem; font-weight: 650; }
+  input:not([type=checkbox]), select {
+    width: 100%; min-width: 0; min-height: 2.85rem; padding: .54rem .7rem;
+    border: 1px solid #aebbad; border-radius: .65rem; background: var(--paper); color: var(--ink);
+  }
+  input::placeholder { color: #58675e; opacity: 1; }
+  .search { position: relative; }
+  .search-icon {
+    position: absolute; left: .88rem; top: .88rem; width: .74rem; height: .74rem;
+    border: 1.6px solid #63756a; border-radius: 50%; pointer-events: none;
+  }
+  .search-icon::after {
+    content: ""; position: absolute; top: .57rem; left: .52rem; width: .35rem; height: 1.6px;
+    background: #63756a; transform: rotate(45deg);
+  }
+  .search input { padding-inline-start: 2.3rem; }
+
+  .cards { display: grid; gap: .8rem; list-style: none; padding: 0; margin: 0; }
+  .card, .history li, .detail-summary, .empty {
+    background: var(--paper); border: 1px solid var(--line); border-radius: .9rem;
+  }
+  .card { display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: 1rem; }
+  .tag {
+    align-self: start; display: inline-flex; align-items: center; gap: .38rem; width: fit-content;
+    border-radius: 2rem; padding: .25rem .6rem; color: #305640; background: #e9efe6;
+    font-size: .76rem; font-weight: 700;
+  }
+  .tag::before { content: ""; width: .38rem; height: .38rem; border-radius: 50%; background: currentColor; }
+  .tag.vehicle { color: #285267; background: #e5eff5; }
+  .tag.bills { color: #694d26; background: #f7eedc; }
+  .tag.health { color: #684765; background: #f2eaf2; }
+  .tag.other { color: #515950; background: #ebeee8; }
+  .card h3 { font-size: 1.16rem; line-height: 1.27; margin: .65rem 0 .5rem; overflow-wrap: anywhere; }
+  .metric { color: var(--muted); font-size: .82rem; }
+  .date { font-weight: 720; font-size: 1.02rem; }
+  .elapsed { color: var(--muted); font-size: .86rem; }
+  .due { display: inline-block; align-self: start; color: #584828; font-size: .82rem; margin-top: .55rem; }
+  .due.overdue { color: var(--red); font-weight: 650; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; justify-content: space-between; padding-top: .75rem; margin-top: auto; }
+  .card-actions .button { padding-inline: .62rem; }
+  .empty { display: grid; justify-items: center; gap: .45rem; text-align: center; padding: 2rem 1rem; }
+  .empty .clock { width: 2.6rem; height: 2.6rem; border-radius: .78rem; background: #eaf0e5; color: #335e46; font-size: 1.25rem; margin-bottom: .18rem; }
+  .empty h3 { font-size: 1.45rem; }
+  .empty p, .hint { color: var(--muted); font-size: .91rem; }
+  .empty p { max-width: 36ch; }
+  .footnote { margin-top: 1.35rem; color: var(--muted); font-size: .82rem; }
+  .footnote::before { content: "●"; margin-right: .45rem; color: #387555; font-size: .58em; vertical-align: .2em; }
+
+  .back { margin-bottom: .75rem; padding-inline-start: 0; }
+  .detail-summary { display: grid; align-content: start; justify-items: start; gap: .4rem; padding: 1.1rem; }
+  .detail-title { font-size: clamp(1.85rem, 4vw, 3rem); overflow-wrap: anywhere; max-width: 100%; }
+  .detail-actions, .history-actions { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+  .detail-actions { margin-top: .3rem; }
+  .history { display: grid; gap: .55rem; list-style: none; padding: 0; margin: 0; }
+  .history li {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem;
+    padding: .65rem .8rem;
+  }
+
+  dialog {
+    max-width: min(100% - 1.25rem, 32rem); width: 100%; max-height: calc(100% - 1.25rem);
+    padding: 1.05rem; border: 1px solid var(--line); border-radius: 1rem;
+    background: var(--paper); color: var(--ink); box-shadow: 0 18px 70px #10241733;
+  }
+  dialog::backdrop { background: #112a23a8; }
+  .dialog-top { display: flex; justify-content: space-between; gap: .65rem; align-items: center; margin-bottom: .65rem; }
+  dialog h2 { font-size: 1.65rem; }
+  .close { flex: none; width: 2.75rem; padding: 0; font-size: 1.45rem; }
+  .stack > * + * { margin-top: .8rem; }
+  .two-fields { display: grid; gap: .75rem; }
+  .check { display: flex; gap: .55rem; align-items: center; min-height: 2.75rem; color: var(--muted); }
+  input[type=checkbox] { width: 1.13rem; height: 1.13rem; accent-color: var(--green); }
+  details { padding: .35rem .65rem .65rem; background: #f4f5ee; border-radius: .6rem; }
+  summary { min-height: 2.35rem; padding: .45rem 0; cursor: pointer; color: var(--green); font-weight: 650; font-size: .9rem; }
+  details[open] summary { margin-bottom: .35rem; }
+  .dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .42rem; margin-top: 1rem; }
+  .error { min-width: 0; overflow-wrap: anywhere; border-radius: .55rem; padding: .55rem .68rem; color: var(--red); background: #faebe5; font-size: .9rem; }
+  .settings-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .restore-preview { padding: .7rem .8rem; background: #edf2e9; border-radius: .6rem; overflow-wrap: anywhere; }
+  .restore-preview > * + * { margin-top: .45rem; }
+  .status { position: fixed; z-index: 2; bottom: 1rem; right: 1rem; left: 1rem; pointer-events: none; text-align: center; }
+  .status span {
+    display: inline-block; max-width: 33rem; padding: .6rem .9rem; border-radius: .7rem;
+    color: #fff; background: #214c3c; box-shadow: 0 4px 12px #10241725;
+  }
+  .status span:empty { display: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  @media (min-width: 38rem) {
+    .wrap { width: min(100% - 3.5rem, 69rem); }
+    main.wrap { padding-top: 2rem; }
+    .hero { min-height: 16rem; padding: 2rem 2.15rem; }
+    .orbit { right: -7.5rem; }
+    .filters { grid-template-columns: minmax(0, 1fr) minmax(12rem, 16rem); }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    dialog, .detail-summary { padding: 1.35rem; }
+  }
+
+  @media (min-width: 62rem) {
+    .hero { min-height: 18.5rem; padding: 2.25rem 2.65rem; }
+    .orbit { right: 2.4rem; width: 27rem; height: 27rem; }
+    .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { padding: 1.08rem; }
+  }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <div class="brand"><span class="mark clock" aria-hidden="true"></span><span>WHENLAST AI</span></div>
+    <button class="button outline" id="settings-open" type="button">
+      <span class="settings-icon" aria-hidden="true"><i></i><i></i></span><span data-text="settings">Settings</span>
+    </button>
+  </div>
+</header>
+<main class="wrap">
+  <div id="storage-notice" class="notice" hidden>
+    <p id="storage-message"></p>
+    <button class="button outline" id="storage-action" type="button"></button>
+  </div>
+  <p id="page-error" class="error" role="alert" hidden></p>
+  <noscript><p class="notice">Open this file in a browser that can run JavaScript. मराठी: JavaScript चालणाऱ्या ब्राउझरमध्ये ही फाईल उघडा. हिन्दी: यह फ़ाइल ऐसे ब्राउज़र में खोलें जिसमें JavaScript चलती हो।</p></noscript>
+  <section id="home" aria-labelledby="home-title">
+    <div class="hero">
+      <span class="orbit" aria-hidden="true"></span>
+      <p id="hero-date" class="hero-date"></p>
+      <h1 id="home-title" data-text="homeTitle">When did you last do it?</h1>
+      <p data-text="homeIntro">Keep track of everyday tasks and find the date when you need it.</p>
+      <button class="button gold" id="add-activity" type="button"><span class="plus" aria-hidden="true">+</span><span data-text="addActivity">Add activity</span></button>
+    </div>
+
+    <div class="section-head">
+      <h2 id="activities-title" data-text="activities">Activities</h2>
+      <p id="activity-count" aria-live="polite"></p>
+    </div>
+    <div class="filters">
+      <div class="search">
+        <label class="sr-only" for="search" data-text="search">Search activities</label>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="search" type="search" autocomplete="off" data-placeholder="search" placeholder="Search activities">
+      </div>
+      <label class="sr-only" for="category-filter" data-text="filterCategory">Filter by category</label>
+      <select id="category-filter"></select>
+    </div>
+    <ul class="cards" id="cards" aria-labelledby="activities-title"></ul>
+    <div class="empty" id="empty" hidden>
+      <span class="clock" aria-hidden="true"></span>
+      <h3 id="empty-title"></h3>
+      <p id="empty-description"></p>
+      <button id="clear-filters" class="button outline" type="button" data-text="clearFilters" hidden>Clear filters</button>
+    </div>
+    <p id="privacy-note" class="footnote"></p>
+  </section>
+
+  <section id="detail" aria-labelledby="detail-title" hidden>
+    <button id="back" class="button back" type="button"><span aria-hidden="true">←</span><span data-text="activities">Activities</span></button>
+    <div class="detail-summary" id="detail-summary"></div>
+    <div class="section-head"><h2 id="history-title" data-text="history">History</h2></div>
+    <p id="history-empty" class="empty hint" data-text="historyEmpty" hidden>No completions yet.</p>
+    <ul id="history" class="history" aria-labelledby="history-title"></ul>
+  </section>
+</main>
+
+<dialog id="editor" aria-labelledby="editor-title">
+  <div class="dialog-top">
+    <h2 id="editor-title"></h2>
+    <button class="button close" type="button" data-close data-label="close" aria-label="Close">×</button>
+  </div>
+  <form id="editor-form" class="stack" novalidate>
+    <div id="activity-fields" class="two-fields">
+      <div class="field">
+        <label for="name" data-text="name">Activity name</label>
+        <input id="name" type="text" autocomplete="off" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="category" data-text="category">Category</label>
+        <select id="category"></select>
+      </div>
+    </div>
+    <div id="completion-fields">
+      <div class="field">
+        <label for="completed-on" data-text="completedOn">Completion date</label>
+        <input id="completed-on" type="date" min="0001-01-01">
+      </div>
+      <label class="check" id="unknown-field">
+        <input id="unknown-date" type="checkbox"><span data-text="unknownDate">I don’t know the date</span>
+      </label>
+    </div>
+    <details id="optional-fields">
+      <summary data-text="optional">Optional details</summary>
+      <div class="two-fields">
+        <div class="field" id="expense-field">
+          <label for="expense" data-text="expense">Expense (₹)</label>
+          <input id="expense" type="text" inputmode="decimal" maxlength="14" data-placeholder="expenseExample" placeholder="e.g. 125.50">
+        </div>
+        <div class="field" id="due-field">
+          <label for="next-due" data-text="nextDue">Next due date</label>
+          <input id="next-due" type="date" min="0001-01-01" max="9999-12-31">
+        </div>
+      </div>
+    </details>
+    <p id="editor-error" class="error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button class="button outline" type="button" data-close data-text="cancel">Cancel</button>
+      <button class="button primary" type="submit" data-text="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="dialog-top">
+    <h2 id="settings-title" data-text="settings">Settings</h2>
+    <button class="button close" type="button" data-close data-label="close" aria-label="Close">×</button>
+  </div>
+  <div class="stack">
+    <div class="field">
+      <label for="language" data-text="language">Language</label>
+      <select id="language">
+        <option value="en" lang="en">English</option>
+        <option value="mr" lang="mr">मराठी</option>
+        <option value="hi" lang="hi">हिन्दी</option>
+      </select>
+    </div>
+    <p class="hint" data-text="backupHint">Clearing browser data can erase records. Back up before moving or replacing this HTML file. The JSON contains readable personal records.</p>
+    <div class="settings-actions">
+      <button class="button outline" type="button" id="backup" data-text="backup">Back up JSON</button>
+      <button class="button outline" type="button" id="choose-backup" data-text="restore">Restore JSON</button>
+      <input id="backup-file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div id="restore-preview" class="restore-preview" hidden>
+      <p id="restore-counts"></p>
+      <p class="hint" data-text="restoreWarning">Restoring replaces activities and settings here. Back up the current data before continuing.</p>
+      <div class="settings-actions">
+        <button class="button outline" type="button" id="cancel-restore" data-text="cancel">Cancel</button>
+        <button class="button danger" type="button" id="apply-restore" data-text="replace">Replace with backup</button>
+      </div>
+    </div>
+    <p id="settings-error" class="error" role="alert" hidden></p>
+    <p id="settings-status" class="hint" role="status" hidden></p>
+  </div>
+</dialog>
+
+<dialog id="confirmation" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+  <div class="dialog-top">
+    <h2 id="confirm-title" data-text="confirmDelete">Confirm deletion</h2>
+    <button class="button close" type="button" data-close data-label="close" aria-label="Close">×</button>
+  </div>
+  <p id="confirm-message"></p>
+  <p id="confirm-error" class="error" role="alert" hidden></p>
+  <div class="dialog-actions">
+    <button id="cancel-delete" class="button outline" type="button" data-close data-text="cancel">Cancel</button>
+    <button id="apply-delete" class="button danger" type="button" data-text="delete">Delete</button>
+  </div>
+</dialog>
+<div class="status" role="status" aria-live="polite"><span id="status"></span></div>
+<script>
+"use strict";
+
+(() => {
+
+  const messages = {
+    settings: ["Settings", "सेटिंग्ज", "सेटिंग्स"],
+    homeTitle: ["When did you last do it?", "हे काम शेवटचे कधी केले?", "यह काम आख़िरी बार कब किया?"],
+    homeIntro: ["Keep track of everyday tasks and find the date when you need it.", "रोजच्या कामांची नोंद ठेवा आणि गरज पडल्यावर तारीख शोधा.", "रोज़मर्रा के काम दर्ज करें और ज़रूरत पड़ने पर तारीख ढूँढें।"],
+    addActivity: ["Add activity", "काम जोडा", "काम जोड़ें"],
+    activities: ["Activities", "कामे", "काम"],
+    allCategories: ["All categories", "सर्व प्रकार", "सभी श्रेणियाँ"],
+    search: ["Search activities", "काम शोधा", "काम खोजें"],
+    filterCategory: ["Filter by category", "प्रकारानुसार कामे पहा", "श्रेणी के अनुसार काम देखें"],
+    household: ["Household", "घरकाम", "घर के काम"],
+    vehicle: ["Vehicle", "वाहन", "वाहन"],
+    bills: ["Bills", "बिले", "बिल"],
+    health: ["Health", "आरोग्य", "स्वास्थ्य"],
+    other: ["Other", "इतर", "अन्य"],
+    count: ["{shown} of {total} shown", "{total} पैकी {shown} दिसत आहेत", "{total} में से {shown} दिख रहे हैं"],
+    emptyTitle: ["No activities yet", "अजून कोणतेही काम जोडलेले नाही", "अभी कोई काम नहीं जोड़ा गया"],
+    emptyDescription: ["Start with a bike service, a water filter change, or any task you want to remember.", "दुचाकीची सर्व्हिस, पाण्याचा फिल्टर बदलणे किंवा लक्षात ठेवायचे कोणतेही काम जोडा.", "बाइक की सर्विस, पानी का फ़िल्टर बदलना या कोई भी काम जोड़ें जिसकी तारीख याद रखनी है।"],
+    noMatches: ["No matching activities", "जुळणारे काम सापडले नाही", "कोई मिलता-जुलता काम नहीं मिला"],
+    noMatchesDescription: ["Try another search or category.", "दुसरा शब्द किंवा प्रकार निवडून पहा.", "दूसरा शब्द या श्रेणी आज़माएँ।"],
+    clearFilters: ["Clear filters", "शोध आणि प्रकार रीसेट करा", "खोज और फ़िल्टर हटाएँ"],
+    lastCompleted: ["Last completed", "शेवटचे केले", "आख़िरी बार किया"],
+    noDate: ["No date recorded", "तारीख नोंदवलेली नाही", "कोई तारीख दर्ज नहीं है"],
+    today: ["Today", "आज", "आज"],
+    dayAgo: ["{count} day ago", "{count} दिवसापूर्वी", "{count} दिन पहले"],
+    daysAgo: ["{count} days ago", "{count} दिवसांपूर्वी", "{count} दिन पहले"],
+    futureDate: ["This date is ahead of the device’s current date.", "ही तारीख उपकरणाच्या सध्याच्या तारखेपेक्षा पुढची आहे.", "यह तारीख डिवाइस की मौजूदा तारीख से आगे है।"],
+    due: ["Due {date}", "पुढची तारीख {date}", "अगली तारीख {date}"],
+    dueToday: ["Due today", "आज देय", "आज करना है"],
+    overdue: ["Overdue · {date}", "मुदत उलटली · {date}", "तारीख बीत गई · {date}"],
+    logToday: ["Log today", "आजची नोंद करा", "आज दर्ज करें"],
+    loggedToday: ["Logged today", "आज नोंद केली", "आज दर्ज किया"],
+    history: ["History", "इतिहास", "इतिहास"],
+    viewHistory: ["View history", "इतिहास पहा", "इतिहास देखें"],
+    historyEmpty: ["No completions yet.", "अजून काम पूर्ण केल्याची नोंद नाही.", "काम पूरा होने की कोई नोंद नहीं है।"],
+    addCompletion: ["Add completion", "पूर्ण केल्याची नोंद जोडा", "काम पूरा होने की नोंद जोड़ें"],
+    editCompletion: ["Edit completion", "नोंद बदला", "नोंद बदलें"],
+    editActivity: ["Edit activity", "काम बदला", "काम बदलें"],
+    deleteActivity: ["Delete activity", "काम हटवा", "काम हटाएँ"],
+    delete: ["Delete", "हटवा", "हटाएँ"],
+    confirmDelete: ["Confirm deletion", "हटवण्याची पुष्टी करा", "हटाने की पुष्टि करें"],
+    deleteActivityPrompt: ["Delete “{name}” and all of its history?", "“{name}” आणि त्याचा सगळा इतिहास हटवायचा?", "“{name}” और उसका पूरा इतिहास हटाएँ?"],
+    deleteCompletionPrompt: ["Delete the {date} entry for “{name}”?", "“{name}”ची {date} ची नोंद हटवायची?", "“{name}” की {date} वाली नोंद हटाएँ?"],
+    name: ["Activity name", "कामाचे नाव", "काम का नाम"],
+    category: ["Category", "प्रकार", "श्रेणी"],
+    completedOn: ["Completion date", "पूर्ण केल्याची तारीख", "पूरा होने की तारीख"],
+    unknownDate: ["I don’t know the date", "तारीख माहीत नाही", "मुझे तारीख नहीं पता"],
+    optional: ["Optional details", "ऐच्छिक माहिती", "वैकल्पिक जानकारी"],
+    expense: ["Expense (₹)", "खर्च (₹)", "खर्च (₹)"],
+    expenseExample: ["e.g. 125.50", "उदा. १२५.५०", "जैसे १२५.५०"],
+    nextDue: ["Next due date", "पुढची देय तारीख", "अगली तय तारीख"],
+    save: ["Save", "जतन करा", "सहेजें"],
+    cancel: ["Cancel", "रद्द करा", "रद्द करें"],
+    close: ["Close", "बंद करा", "बंद करें"],
+    language: ["Language", "भाषा", "भाषा"],
+    backupHint: ["Clearing browser data can erase records. Back up before moving or replacing this HTML file. The JSON contains readable personal records.", "ब्राउझरचा डेटा पुसल्यास नोंदी हरवू शकतात. HTML फाईल हलवण्यापूर्वी किंवा बदलण्यापूर्वी बॅकअप घ्या. JSON मधील वैयक्तिक नोंदी वाचता येतात.", "ब्राउज़र का डेटा मिटाने से नोंदें मिट सकती हैं। HTML फ़ाइल को हटाने या बदलने से पहले बैकअप लें। JSON में निजी नोंदें पढ़ी जा सकती हैं।"],
+    backup: ["Back up JSON", "JSON बॅकअप घ्या", "JSON बैकअप लें"],
+    recover: ["Download damaged data", "खराब झालेला डेटा डाउनलोड करा", "ख़राब डेटा डाउनलोड करें"],
+    restore: ["Restore JSON", "JSON मधून नोंदी परत आणा", "JSON से नोंदें वापस लाएँ"],
+    restoreWarning: ["Restoring replaces activities and settings here. Back up the current data before continuing.", "या बॅकअपमधील कामे आणि सेटिंग्ज इथल्या माहितीची जागा घेतील. पुढे जाण्यापूर्वी सध्याचा बॅकअप घ्या.", "बैकअप से यहाँ के काम और सेटिंग्स बदल जाएँगी। आगे बढ़ने से पहले मौजूदा डेटा का बैकअप लें।"],
+    restoreCounts: ["Backup: {activities} activities, {entries} entries", "बॅकअपमध्ये {activities} कामे आणि {entries} नोंदी", "बैकअप में {activities} काम और {entries} नोंदें"],
+    replace: ["Replace with backup", "बॅकअपमधील माहिती वापरा", "बैकअप का डेटा इस्तेमाल करें"],
+    storageBlocked: ["This browser can’t save here. Use JSON backup to keep records after closing.", "हा ब्राउझर इथे नोंदी जतन करू शकत नाही. अॅप बंद केल्यावर नोंदी ठेवण्यासाठी JSON बॅकअप वापरा.", "यह ब्राउज़र यहाँ डेटा सहेज नहीं सकता। बंद करने के बाद नोंदें रखने के लिए JSON बैकअप लें।"],
+    useSession: ["Use with JSON backup", "JSON बॅकअपसह वापरा", "JSON बैकअप के साथ इस्तेमाल करें"],
+    sessionNotice: ["This session only. Download a JSON backup after changes and restore it next time.", "फक्त या सत्रापुरते. बदल केल्यानंतर JSON बॅकअप घ्या आणि पुढच्या वेळी त्यातून नोंदी परत आणा.", "सिर्फ़ इस सत्र के लिए। बदलाव के बाद JSON बैकअप लें और अगली बार उससे नोंदें वापस लाएँ।"],
+    storageDamaged: ["Saved data could not be read. Open Settings to download it or restore a valid backup.", "जतन केलेला डेटा वाचता आला नाही. तो डाउनलोड करण्यासाठी किंवा बॅकअपमधून नोंदी परत आणण्यासाठी सेटिंग्ज उघडा.", "सहेजा गया डेटा पढ़ा नहीं जा सका। उसे डाउनलोड करने या सही बैकअप से नोंदें वापस लाने के लिए सेटिंग्स खोलें।"],
+    privacyNote: ["Records stay in this browser. Back up your data in Settings.", "नोंदी या ब्राउझरमध्ये राहतात. सेटिंग्जमध्ये बॅकअप घ्या.", "नोंदें इसी ब्राउज़र में रहती हैं। सेटिंग्स में बैकअप लें।"],
+    sessionPrivacy: ["Your JSON backup is the copy to reopen next time.", "पुढच्या वेळी JSON बॅकअपमधून नोंदी परत आणा.", "अगली बार JSON बैकअप से नोंदें वापस लाएँ।"],
+    saved: ["Saved on this device.", "या उपकरणावर जतन केले.", "इस डिवाइस पर सहेजा गया।"],
+    updatedSession: ["Updated for this session. Back up JSON to keep it.", "या सत्रासाठी बदल केला. नोंद ठेवण्यासाठी JSON बॅकअप घ्या.", "इस सत्र के लिए बदला गया। नोंद रखने के लिए JSON बैकअप लें।"],
+    deleted: ["Deleted.", "हटवले.", "हटा दिया गया।"],
+    restored: ["Backup restored.", "बॅकअपमधून नोंदी परत आणल्या.", "बैकअप से नोंदें वापस लाई गईं।"],
+    downloadStarted: ["Download requested. Check your browser’s downloads.", "डाउनलोडची विनंती केली. ब्राउझरमधील डाउनलोड तपासा.", "डाउनलोड का अनुरोध भेजा गया। ब्राउज़र के डाउनलोड देखें।"],
+    nameError: ["Enter an activity name of up to 80 characters.", "कामाचे नाव लिहा. जास्तीत जास्त ८० अक्षरे वापरा.", "काम का नाम लिखें। अधिकतम ८० अक्षर इस्तेमाल करें।"],
+    completionError: ["Choose a valid completion date that is today or earlier.", "आजची किंवा त्यापूर्वीची योग्य तारीख निवडा.", "आज की या उससे पहले की सही तारीख चुनें।"],
+    dueError: ["Choose a valid due date or leave it blank.", "योग्य देय तारीख निवडा किंवा ती रिकामी ठेवा.", "सही तय तारीख चुनें या उसे खाली छोड़ें।"],
+    expenseError: ["Enter an amount from ₹0 to ₹99,99,999.99 with at most two decimal places.", "₹० ते ₹९९,९९,९९९.९९ दरम्यानची रक्कम लिहा. दशांशानंतर जास्तीत जास्त दोन अंक वापरा.", "₹० से ₹९९,९९,९९९.९९ तक की राशि लिखें। दशमलव के बाद अधिकतम दो अंक रखें।"],
+    writeError: ["Couldn’t save. Your previous records are intact. Check browser storage and try again.", "बदल जतन झाला नाही. आधीच्या नोंदी सुरक्षित आहेत. ब्राउझरचे स्टोरेज तपासा आणि पुन्हा प्रयत्न करा.", "बदलाव सहेजा नहीं गया। पुरानी नोंदें सुरक्षित हैं। ब्राउज़र का स्टोरेज जाँचें और फिर कोशिश करें।"],
+    writeConflict: ["Data changed in another copy. Reopen the file before making more changes.", "दुसऱ्या उघडलेल्या प्रतीत डेटा बदलला. आणखी बदल करण्यापूर्वी फाईल पुन्हा उघडा.", "दूसरी खुली कॉपी में डेटा बदला है। आगे बदलाव करने से पहले फ़ाइल फिर खोलें।"],
+    tooLarge: ["The data is larger than 1 MB. Nothing was replaced.", "डेटा १ MB पेक्षा मोठा आहे. सध्याच्या नोंदी बदललेल्या नाहीत.", "डेटा १ MB से बड़ा है। मौजूदा नोंदें बदली नहीं गईं।"],
+    badBackup: ["This is not a valid WHENLAST backup. Your existing data was kept.", "हा योग्य WHENLAST बॅकअप नाही. सध्याच्या नोंदी जपल्या आहेत.", "यह सही WHENLAST बैकअप नहीं है। मौजूदा नोंदें सुरक्षित हैं।"],
+    badVersion: ["This backup version is unsupported. Open it in the matching app version.", "ही बॅकअप आवृत्ती समर्थित नाही. ती अॅपच्या जुळणाऱ्या आवृत्तीत उघडा.", "इस बैकअप का संस्करण समर्थित नहीं है। इसे ऐप के उसी संस्करण में खोलें।"],
+    downloadError: ["Couldn’t start the download. Check whether your browser allows downloads.", "डाउनलोड सुरू झाले नाही. ब्राउझरमध्ये डाउनलोडला परवानगी आहे का ते तपासा.", "डाउनलोड शुरू नहीं हुआ। देखें कि ब्राउज़र डाउनलोड की अनुमति देता है या नहीं।"],
+  };
+
+  const categories = ["household", "vehicle", "bills", "health", "other"];
+  const locales = ["en", "mr", "hi"];
+  const storageKey = "whenlast:data";
+  const fileLimit = 1024 * 1024;
+  const maxPaise = 999999999;
+  const dayInMillis = 86400000;
+
+  const byId = (id) => document.getElementById(id);
+  const defaultLocale = navigator.language.toLowerCase().split("-")[0];
+  const emptySnapshot = () => ({
+    format: "whenlast", schemaVersion: 1,
+    locale: locales.includes(defaultLocale) ? defaultLocale : "en",
+    activities: [],
+  });
+
+  function calendarDay(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const [year, month, day] = value.split("-").map(Number);
+    if (year === 0) return null;
+    const date = new Date(0);
+    date.setUTCFullYear(year, month - 1, day);
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+    return date;
+  }
+
+  function today() {
+    const now = new Date();
+    return [
+      String(now.getFullYear()).padStart(4, "0"),
+      String(now.getMonth() + 1).padStart(2, "0"),
+      String(now.getDate()).padStart(2, "0"),
+    ].join("-");
+  }
+
+  const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+  const validName = (name) => typeof name === "string" && name.trim().length > 0 && name.trim().length <= 80;
+  const sizeOf = (value) => new TextEncoder().encode(value).byteLength;
+  const copy = (value) => JSON.parse(JSON.stringify(value));
+
+  function validateSnapshot(value) {
+    if (!isObject(value) || value.format !== "whenlast") throw new Error("badBackup");
+    if (value.schemaVersion !== 1) throw new Error("badVersion");
+    if (!locales.includes(value.locale) || !Array.isArray(value.activities)) throw new Error("badBackup");
+
+    const ids = new Set();
+    function validateId(id) {
+      if (typeof id !== "string" || !/^[a-zA-Z0-9_-]{1,80}$/.test(id) || ids.has(id)) throw new Error("badBackup");
+      ids.add(id);
+    }
+
+    const activities = value.activities.map((activity) => {
+      if (!isObject(activity) || !validName(activity.name) || !categories.includes(activity.category) ||
+          !Array.isArray(activity.completions)) throw new Error("badBackup");
+      const { id, name, category, nextDueOn = null } = activity;
+      validateId(id);
+      if (nextDueOn !== null && !calendarDay(nextDueOn)) throw new Error("badBackup");
+      const completions = activity.completions.map((entry) => {
+        if (!isObject(entry)) throw new Error("badBackup");
+        const { id, completedOn, expensePaise = null } = entry;
+        validateId(id);
+        if (!calendarDay(completedOn) || (expensePaise !== null &&
+            (!Number.isSafeInteger(expensePaise) || expensePaise < 0 || expensePaise > maxPaise))) {
+          throw new Error("badBackup");
+        }
+        return { id, completedOn, expensePaise };
+      });
+      return { id, name: name.trim(), category, nextDueOn, completions };
+    });
+    return { format: "whenlast", schemaVersion: 1, locale: value.locale, activities };
+  }
+
+  function readSnapshot(value) {
+    if (sizeOf(value) > fileLimit) throw new Error("tooLarge");
+    return validateSnapshot(JSON.parse(value));
+  }
+
+  function newId() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  }
+
+  function loadStorage() {
+    let storage = null;
+    let raw = null;
+    let data = emptySnapshot();
+    try {
+      storage = window.localStorage;
+      raw = storage.getItem(storageKey);
+    } catch {
+      return { mode: "blocked", storage: null, raw, data };
+    }
+
+    if (raw !== null) {
+      try {
+        data = readSnapshot(raw);
+      } catch {
+        return { mode: "damaged", storage, raw, data };
+      }
+    }
+
+    try {
+      const key = storageKey + ":probe:" + newId();
+      storage.setItem(key, "1");
+      const works = storage.getItem(key) === "1";
+      storage.removeItem(key);
+      return { mode: works ? "persistent" : "blocked", storage, raw, data };
+    } catch {
+      return { mode: "blocked", storage, raw, data };
+    }
+  }
+
+  const state = loadStorage();
+  let language = state.data.locale;
+  let activeId = null;
+  let editorState = null;
+  let deleteState = null;
+  let previewData = null;
+  let restoreRequest = 0;
+  let currentDay = today();
+  let statusTimer;
+
+  function t(key, variables = {}) {
+    return messages[key][locales.indexOf(language)].replace(/\{(\w+)\}/g, (_, name) => variables[name]);
+  }
+
+  const intlLocale = () => language + "-IN";
+  const number = (value) => new Intl.NumberFormat(intlLocale()).format(value);
+  const dateLabel = (value, options = { dateStyle: "medium" }) => new Intl.DateTimeFormat(
+    intlLocale(), { ...options, timeZone: "UTC" },
+  ).format(calendarDay(value));
+
+  function amountLabel(paise) {
+    return new Intl.NumberFormat(intlLocale(), { style: "currency", currency: "INR" }).format(paise / 100);
+  }
+
+  function parseExpense(value) {
+    const normalized = value.trim().replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966));
+    if (!normalized) return null;
+    if (!/^\d{1,7}(?:\.\d{1,2})?$/.test(normalized)) return NaN;
+    const [rupees, paise = ""] = normalized.split(".");
+    return Number(rupees) * 100 + Number(paise.padEnd(2, "0"));
+  }
+
+  function showError(target, key) {
+    target.textContent = key ? t(key) : "";
+    target.hidden = !key;
+  }
+
+  function say(key) {
+    clearTimeout(statusTimer);
+    const status = byId("status");
+    status.textContent = t(key);
+    statusTimer = setTimeout(() => { status.textContent = ""; }, 3500);
+  }
+
+  function saveSnapshot(next, errorTarget, isRestore = false) {
+    showError(errorTarget);
+    try {
+      const clean = validateSnapshot(next);
+      const raw = JSON.stringify(clean);
+      if (sizeOf(raw) > fileLimit) {
+        showError(errorTarget, "tooLarge");
+        return false;
+      }
+      if (state.mode !== "session") {
+        if (state.mode !== "persistent" && !(isRestore && state.mode === "damaged")) {
+          showError(errorTarget, state.mode === "damaged" ? "storageDamaged" : "storageBlocked");
+          return false;
+        }
+        if (state.storage.getItem(storageKey) !== state.raw) {
+          showError(errorTarget, "writeConflict");
+          return false;
+        }
+        state.storage.setItem(storageKey, raw);
+        state.raw = raw;
+        state.mode = "persistent";
+      }
+      state.data = clean;
+      return true;
+    } catch {
+      showError(errorTarget, "writeError");
+      return false;
+    }
+  }
+
+
+  function element(tag, content = "", className = "") {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = content;
+    return node;
+  }
+
+  function button(key, onClick, style = "") {
+    const node = element("button", t(key), "button" + (style ? " " + style : ""));
+    node.type = "button";
+    node.addEventListener("click", onClick);
+    return node;
+  }
+
+  function setOptions(select, filter = false) {
+    const selected = select.value;
+    const options = categories.map((name) => new Option(t(name), name));
+    if (filter) options.unshift(new Option(t("allCategories"), ""));
+    select.replaceChildren(...options);
+    if (filter || categories.includes(selected)) select.value = selected;
+    else select.value = "other";
+  }
+
+  function localize() {
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-text]").forEach((node) => { node.textContent = t(node.dataset.text); });
+    document.querySelectorAll("[data-placeholder]").forEach((node) => { node.placeholder = t(node.dataset.placeholder); });
+    document.querySelectorAll("[data-label]").forEach((node) => { node.setAttribute("aria-label", t(node.dataset.label)); });
+    setOptions(byId("category-filter"), true);
+    setOptions(byId("category"));
+    byId("language").value = language;
+    byId("backup").textContent = t(state.mode === "damaged" ? "recover" : "backup");
+  }
+
+  function lastDate(activity) {
+    return activity.completions.reduce((latest, entry) => entry.completedOn > latest ? entry.completedOn : latest, "");
+  }
+
+  function appendSummary(container, activity) {
+    const latest = lastDate(activity);
+    container.append(element("p", t("lastCompleted"), "metric"));
+    if (!latest) {
+      container.append(element("p", t("noDate"), "date"));
+    } else {
+      const date = element("time", dateLabel(latest), "date");
+      date.dateTime = latest;
+      const elapsed = (calendarDay(currentDay) - calendarDay(latest)) / dayInMillis;
+      const elapsedKey = elapsed < 0 ? "futureDate" : elapsed === 0 ? "today" : elapsed === 1 ? "dayAgo" : "daysAgo";
+      container.append(date, element("p", t(elapsedKey, { count: number(elapsed) }), "elapsed"));
+    }
+    if (activity.nextDueOn) {
+      const value = activity.nextDueOn;
+      const key = value < currentDay ? "overdue" : value === currentDay ? "dueToday" : "due";
+      const due = element("time", t(key, { date: dateLabel(value) }), "due" + (key === "overdue" ? " overdue" : ""));
+      due.dateTime = value;
+      container.append(due);
+    }
+  }
+
+  const activityFor = (id) => state.data.activities.find((activity) => activity.id === id);
+  const folded = (value) => value.normalize("NFKC").toLocaleLowerCase(intlLocale());
+  const categoryTag = (category) => element("span", t(category), "tag " + category);
+
+  function card(activity) {
+    const node = element("li", "", "card");
+    node.append(categoryTag(activity.category), element("h3", activity.name));
+    appendSummary(node, activity);
+    const actions = element("div", "", "card-actions");
+    const view = button("viewHistory", () => openDetail(activity.id));
+    view.id = "card-" + activity.id;
+    view.setAttribute("aria-label", t("viewHistory") + " · " + activity.name);
+    const logged = activity.completions.some((entry) => entry.completedOn === currentDay);
+    const quick = button(logged ? "loggedToday" : "logToday", () => logToday(activity.id), "outline");
+    quick.disabled = logged;
+    if (!logged) quick.setAttribute("aria-label", t("logToday") + " · " + activity.name);
+    actions.append(view, quick);
+    node.append(actions);
+    return node;
+  }
+
+  function renderHome() {
+    const query = folded(byId("search").value.trim());
+    const category = byId("category-filter").value;
+    const all = state.data.activities;
+    const visible = all.filter((activity) =>
+      folded(activity.name).includes(query) && (!category || activity.category === category),
+    );
+    const sorted = visible.map((activity) => ({ activity, last: lastDate(activity) }));
+    sorted.sort((left, right) => {
+      if (left.last !== right.last) return left.last < right.last ? 1 : -1;
+      return left.activity.name.localeCompare(right.activity.name, intlLocale());
+    });
+    byId("cards").replaceChildren(...sorted.map(({ activity }) => card(activity)));
+    byId("activity-count").textContent = all.length
+      ? t("count", { shown: number(visible.length), total: number(all.length) }) : "";
+    byId("empty").hidden = visible.length > 0;
+    const filtered = Boolean(query || category);
+    byId("empty-title").textContent = t(filtered ? "noMatches" : "emptyTitle");
+    byId("empty-description").textContent = t(filtered ? "noMatchesDescription" : "emptyDescription");
+    byId("clear-filters").hidden = !filtered;
+    byId("hero-date").textContent = dateLabel(currentDay, { weekday: "long", day: "numeric", month: "long" });
+  }
+
+  function historyItem(activity, completion) {
+    const node = element("li");
+    const caption = element("div");
+    const date = element("time", dateLabel(completion.completedOn), "date");
+    date.dateTime = completion.completedOn;
+    caption.append(date);
+    if (completion.expensePaise !== null) {
+      const expense = element("p", amountLabel(completion.expensePaise), "elapsed");
+      expense.setAttribute("aria-label", t("expense") + " " + expense.textContent);
+      caption.append(expense);
+    }
+    const actions = element("div", "", "history-actions");
+    const edit = button("editCompletion", () => openEditor("completion", completion.id));
+    edit.setAttribute("aria-label", t("editCompletion") + " · " + date.textContent);
+    const remove = button("delete", () => openConfirmation(activity.id, completion.id), "danger");
+    remove.setAttribute("aria-label", t("delete") + " · " + date.textContent);
+    actions.append(edit, remove);
+    node.append(caption, actions);
+    return node;
+  }
+
+  function renderDetail(activity) {
+    const heading = element("h2", activity.name, "detail-title");
+    heading.id = "detail-title";
+    heading.tabIndex = -1;
+    const summary = byId("detail-summary");
+    summary.replaceChildren(categoryTag(activity.category), heading);
+    appendSummary(summary, activity);
+
+    const actions = element("div", "", "detail-actions");
+    actions.append(
+      button("addCompletion", () => openEditor("completion"), "primary"),
+      button("editActivity", () => openEditor("activity")),
+      button("deleteActivity", () => openConfirmation(activity.id), "danger"),
+    );
+    summary.append(actions);
+    const history = [...activity.completions].reverse().sort((left, right) => {
+      return left.completedOn === right.completedOn ? 0 : left.completedOn < right.completedOn ? 1 : -1;
+    });
+    byId("history").replaceChildren(...history.map((completion) => historyItem(activity, completion)));
+    byId("history-empty").hidden = history.length > 0;
+  }
+
+  function render() {
+    currentDay = today();
+    const notice = state.mode === "blocked" ? "storageBlocked" :
+      state.mode === "damaged" ? "storageDamaged" : "sessionNotice";
+    byId("storage-notice").hidden = state.mode === "persistent";
+    byId("storage-message").textContent = t(notice);
+    byId("storage-action").textContent = t(state.mode === "blocked" ? "useSession" : "settings");
+    byId("privacy-note").textContent = t(state.mode === "persistent" ? "privacyNote" : "sessionPrivacy");
+
+    const activity = activityFor(activeId);
+    byId("home").hidden = Boolean(activity);
+    byId("detail").hidden = !activity;
+    if (activity) renderDetail(activity);
+    else renderHome();
+  }
+
+  function openDetail(id) {
+    activeId = id;
+    showError(byId("page-error"));
+    render();
+    byId("detail-title").focus();
+  }
+
+  function homeFocus(id = null) {
+    (byId("card-" + id) || byId("add-activity")).focus();
+  }
+
+  function resetFilters() {
+    byId("search").value = "";
+    byId("category-filter").value = "";
+  }
+
+  function logToday(id) {
+    const next = copy(state.data);
+    const activity = next.activities.find((item) => item.id === id);
+    const completedOn = today();
+    if (activity.completions.some((entry) => entry.completedOn === completedOn)) return;
+    activity.completions.push({ id: newId(), completedOn, expensePaise: null });
+    const error = byId("page-error");
+    if (!saveSnapshot(next, error)) {
+      error.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    render();
+    homeFocus(id);
+    say(state.mode === "session" ? "updatedSession" : "saved");
+  }
+
+  function openEditor(kind, completionId = null) {
+    const activity = activityFor(activeId);
+    const completion = activity?.completions.find((entry) => entry.id === completionId);
+    editorState = { kind, activityId: activity?.id, completionId };
+    const activityFields = kind !== "completion";
+    const completionFields = kind !== "activity";
+    const title = kind === "new" ? "addActivity" : kind === "activity" ? "editActivity" :
+      completion ? "editCompletion" : "addCompletion";
+
+    byId("editor-title").textContent = t(title);
+    byId("activity-fields").hidden = !activityFields;
+    byId("completion-fields").hidden = !completionFields;
+    byId("unknown-field").hidden = kind !== "new";
+    byId("expense-field").hidden = !completionFields;
+    byId("due-field").hidden = !activityFields;
+    byId("name").value = activity?.name ?? "";
+    byId("category").value = activity?.category ?? "other";
+    byId("next-due").value = activityFields ? activity?.nextDueOn ?? "" : "";
+    byId("completed-on").value = completion?.completedOn ?? today();
+    byId("completed-on").max = today();
+    byId("unknown-date").checked = false;
+    byId("expense").value = completion?.expensePaise != null ? (completion.expensePaise / 100).toFixed(2) : "";
+    byId("optional-fields").open = Boolean(byId("expense").value || byId("next-due").value);
+    syncUnknownDate();
+    showError(byId("editor-error"));
+    byId("editor").showModal();
+    byId(activityFields ? "name" : "completed-on").focus();
+  }
+
+  function syncUnknownDate() {
+    const unknown = byId("unknown-date").checked;
+    byId("completed-on").disabled = unknown;
+    byId("expense").disabled = unknown;
+  }
+
+  function editorValues() {
+    const { kind } = editorState;
+    const activity = kind === "completion" ? null : {
+      name: byId("name").value.trim(),
+      category: byId("category").value,
+      nextDueOn: byId("next-due").value || null,
+    };
+    const skipCompletion = kind === "activity" || (kind === "new" && byId("unknown-date").checked);
+    const entry = skipCompletion ? null : {
+      completedOn: byId("completed-on").value,
+      expensePaise: parseExpense(byId("expense").value),
+    };
+
+    const error = byId("editor-error");
+    function invalid(key, id) {
+      showError(error, key);
+      const input = byId(id);
+      const details = input.closest("details");
+      if (details) details.open = true;
+      input.focus();
+      return null;
+    }
+
+    if (activity && !validName(activity.name)) return invalid("nameError", "name");
+    if (activity && (byId("next-due").validity.badInput || (activity.nextDueOn && !calendarDay(activity.nextDueOn)))) {
+      return invalid("dueError", "next-due");
+    }
+    if (entry && (!calendarDay(entry.completedOn) || entry.completedOn > today())) {
+      return invalid("completionError", "completed-on");
+    }
+    if (entry && Number.isNaN(entry.expensePaise)) return invalid("expenseError", "expense");
+    return { activity, entry };
+  }
+
+  function submitEditor(event) {
+    event.preventDefault();
+    const values = editorValues();
+    if (!values) return;
+
+    const { kind, activityId, completionId } = editorState;
+    const next = copy(state.data);
+    let target = activityId;
+    if (kind === "new") {
+      target = newId();
+      const completions = values.entry ? [{ id: newId(), ...values.entry }] : [];
+      next.activities.push({ id: target, ...values.activity, completions });
+    } else {
+      const activity = next.activities.find((item) => item.id === activityId);
+      if (kind === "activity") Object.assign(activity, values.activity);
+      else if (completionId) {
+        Object.assign(activity.completions.find((entry) => entry.id === completionId), values.entry);
+      } else {
+        activity.completions.push({ id: newId(), ...values.entry });
+      }
+    }
+
+    if (!saveSnapshot(next, byId("editor-error"))) return;
+    byId("editor").close();
+    if (kind === "new") resetFilters();
+    render();
+    if (activeId) byId("detail-title").focus();
+    else homeFocus(target);
+    say(state.mode === "session" ? "updatedSession" : "saved");
+  }
+
+  function openConfirmation(activityId, completionId = null) {
+    const activity = activityFor(activityId);
+    const entry = activity.completions.find((item) => item.id === completionId);
+    deleteState = { activityId, completionId };
+    byId("confirm-message").textContent = entry
+      ? t("deleteCompletionPrompt", { name: activity.name, date: dateLabel(entry.completedOn) })
+      : t("deleteActivityPrompt", { name: activity.name });
+    showError(byId("confirm-error"));
+    byId("confirmation").showModal();
+    byId("cancel-delete").focus();
+  }
+
+  function applyDelete() {
+    const { activityId, completionId } = deleteState;
+    const next = copy(state.data);
+    if (completionId) {
+      const activity = next.activities.find((item) => item.id === activityId);
+      activity.completions = activity.completions.filter((entry) => entry.id !== completionId);
+    } else {
+      next.activities = next.activities.filter((activity) => activity.id !== activityId);
+    }
+
+    if (!saveSnapshot(next, byId("confirm-error"))) return;
+    byId("confirmation").close();
+    if (!completionId) activeId = null;
+    render();
+    if (activeId) byId("detail-title").focus();
+    else homeFocus();
+    say(state.mode === "session" ? "updatedSession" : "deleted");
+  }
+
+
+  function settingsMessage(key) {
+    const status = byId("settings-status");
+    status.textContent = key ? t(key) : "";
+    status.hidden = !key;
+  }
+
+  function renderRestorePreview() {
+    byId("restore-preview").hidden = !previewData;
+    if (!previewData) return;
+    const entries = previewData.activities.reduce((total, activity) => total + activity.completions.length, 0);
+    byId("restore-counts").textContent = t("restoreCounts", {
+      activities: number(previewData.activities.length), entries: number(entries),
+    });
+  }
+
+  function clearRestore() {
+    restoreRequest += 1;
+    previewData = null;
+    byId("backup-file").value = "";
+    renderRestorePreview();
+  }
+
+  function openSettings() {
+    clearRestore();
+    showError(byId("settings-error"));
+    settingsMessage();
+    byId("settings").showModal();
+  }
+
+  function changeLanguage() {
+    const nextLocale = byId("language").value;
+    if (state.mode === "persistent" || state.mode === "session") {
+      if (!saveSnapshot({ ...state.data, locale: nextLocale }, byId("settings-error"))) {
+        byId("language").value = language;
+        return;
+      }
+    }
+
+    language = nextLocale;
+    showError(byId("settings-error"));
+    settingsMessage();
+    showError(byId("page-error"));
+    localize();
+    renderRestorePreview();
+    render();
+  }
+
+  function downloadBackup() {
+    const error = byId("settings-error");
+    showError(error);
+    settingsMessage();
+    try {
+      const damaged = state.mode === "damaged";
+      const text = damaged ? state.raw : JSON.stringify(state.data);
+      const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+      const download = document.createElement("a");
+      download.href = url;
+      download.download = (damaged ? "whenlast-recovery-" : "whenlast-backup-") + today() + ".json";
+      document.body.append(download);
+      download.click();
+      download.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      settingsMessage("downloadStarted");
+    } catch {
+      showError(error, "downloadError");
+    }
+  }
+
+  async function selectBackup() {
+    const file = byId("backup-file").files[0];
+    clearRestore();
+    const request = restoreRequest;
+    const error = byId("settings-error");
+    showError(error);
+    settingsMessage();
+    if (!file) return;
+    if (file.size > fileLimit) {
+      showError(error, "tooLarge");
+      return;
+    }
+    try {
+      const candidate = readSnapshot(await file.text());
+      if (request !== restoreRequest) return;
+      previewData = candidate;
+      renderRestorePreview();
+      byId("cancel-restore").focus();
+    } catch (problem) {
+      if (request !== restoreRequest) return;
+      const key = ["badVersion", "tooLarge"].includes(problem.message) ? problem.message : "badBackup";
+      showError(error, key);
+    }
+  }
+
+  function restoreBackup() {
+    if (!previewData || !saveSnapshot(previewData, byId("settings-error"), true)) return;
+    language = state.data.locale;
+    activeId = null;
+    clearRestore();
+    resetFilters();
+    showError(byId("page-error"));
+    byId("settings").close();
+    localize();
+    render();
+    byId("settings-open").focus();
+    say(state.mode === "session" ? "updatedSession" : "restored");
+  }
+
+  function storageAction() {
+    if (state.mode === "blocked") {
+      state.mode = "session";
+      state.data = { ...state.data, locale: language };
+      showError(byId("page-error"));
+      render();
+      byId("storage-action").focus();
+    } else {
+      openSettings();
+    }
+  }
+
+  function refreshDay() {
+    if (!document.hidden && today() !== currentDay) {
+      const focusId = document.activeElement?.id;
+      render();
+      if (focusId && document.activeElement === document.body) byId(focusId)?.focus();
+    }
+  }
+
+  byId("settings-open").addEventListener("click", openSettings);
+  byId("storage-action").addEventListener("click", storageAction);
+  byId("search").addEventListener("input", renderHome);
+  byId("category-filter").addEventListener("change", renderHome);
+  byId("clear-filters").addEventListener("click", () => {
+    resetFilters();
+    renderHome();
+    byId("search").focus();
+  });
+  byId("back").addEventListener("click", () => {
+    const previousId = activeId;
+    activeId = null;
+    render();
+    homeFocus(previousId);
+  });
+  byId("add-activity").addEventListener("click", () => openEditor("new"));
+  byId("unknown-date").addEventListener("change", syncUnknownDate);
+  byId("editor-form").addEventListener("submit", submitEditor);
+  byId("apply-delete").addEventListener("click", applyDelete);
+  byId("language").addEventListener("change", changeLanguage);
+  byId("backup").addEventListener("click", downloadBackup);
+  byId("choose-backup").addEventListener("click", () => byId("backup-file").click());
+  byId("backup-file").addEventListener("change", selectBackup);
+  byId("cancel-restore").addEventListener("click", () => {
+    clearRestore();
+    byId("choose-backup").focus();
+  });
+  byId("apply-restore").addEventListener("click", restoreBackup);
+  byId("settings").addEventListener("close", clearRestore);
+  document.querySelectorAll("[data-close]").forEach((node) => {
+    node.addEventListener("click", () => node.closest("dialog").close());
+  });
+  document.addEventListener("visibilitychange", refreshDay);
+  window.addEventListener("focus", refreshDay);
+  setInterval(refreshDay, 30000);
+
+  localize();
+  render();
+})();
+</script>
+</body>
+</html>
