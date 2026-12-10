@@ -19,7 +19,7 @@ The Liquid Glass interface uses native CSS for frosted cards, soft gradients, tr
 
 ## Download and open
 
-1. Under **Assets** on GitHub, download **whenlast.html** or **whenlast-v1.0.0.zip**. The ZIP also includes the guide and release notes. The assets become public when the release is published. [GitHub Releases](https://github.com/mrtechnorepairshop/whenlast-ai/releases)
+1. Under **Assets** on GitHub, download **whenlast.html** or **whenlast-v1.0.0.zip**. The ZIP also includes the guide and release notes. [GitHub Release v1.0.0](https://github.com/mrtechnorepairshop/whenlast-ai/releases/tag/v1.0.0)
 2. If you chose the ZIP, extract it first. Open **whenlast.html** in a desktop browser that allows local HTML files and JavaScript.
 3. Select **Add activity**, enter a name such as **Bike service**, choose the date and category, then select **Save**.
 4. Find it with **Search activities** or the category filter. Use **View history** to see or edit past completions.
@@ -75,3 +75,5 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 The suite uses a system Chromium if one is available. Set `WHENLAST_CHROMIUM` to choose another executable. Backup compatibility testing uses Git history from the original Stage 3 build. [Browser tests](tests) · [Documentation verification](evidence/06-document.md)
+
+GitHub Actions runs these checks on pull requests to `main` and pushes to `main`. A successful run provides the checked HTML, ZIP and checksums for three days. [Automation evidence](evidence/08-automate.md)

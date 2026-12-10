@@ -1,0 +1,56 @@
+name: Verify WHENLAST
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out source and compatibility history
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
+      - name: Validate the standalone script and translations
+        run: node scripts/check-html.cjs
+
+      - name: Verify the published baseline and package this checkout
+        run: python scripts/check-release.py "$RUNNER_TEMP/whenlast-checked"
+
+      - name: Install test browser
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.62.0
+          python -m playwright install --with-deps --only-shell chromium
+
+      - name: Run browser regression suite
+        env:
+          WHENLAST_REQUIRE_FILE_TEST: "1"
+        run: |
+          git cat-file -e '7d3f8a4:whenlast.html'
+          python -B -u -m unittest discover -s tests -v
+
+      - name: Keep the checked package
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: whenlast-checked
+          path: ${{ runner.temp }}/whenlast-checked/
+          if-no-files-found: error
+          retention-days: 3
