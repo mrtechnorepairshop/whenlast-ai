@@ -968,7 +968,9 @@
   function openEditor(kind, completionId = null, voiceDraft = null) {
     const activity = activityFor(activeId);
     const completion = activity?.completions.find((entry) => entry.id === completionId);
-    editorState = { kind, activityId: activity?.id, completionId, voice: Boolean(voiceDraft) };
+    const originalDate = completion?.completedOn;
+    const day = today();
+    editorState = { kind, activityId: activity?.id, completionId, originalDate, voice: Boolean(voiceDraft) };
     const activityFields = kind !== "completion";
     const completionFields = kind !== "activity";
     const title = kind === "new" ? "addActivity" : kind === "activity" ? "editActivity" :
@@ -987,8 +989,8 @@
     byId("name").value = voiceDraft?.name ?? activity?.name ?? "";
     byId("category").value = activity?.category ?? "other";
     byId("next-due").value = activityFields ? activity?.nextDueOn ?? "" : "";
-    byId("completed-on").value = voiceDraft ? voiceDraft.completedOn : completion?.completedOn ?? today();
-    byId("completed-on").max = today();
+    byId("completed-on").value = voiceDraft ? voiceDraft.completedOn : originalDate ?? day;
+    byId("completed-on").max = originalDate > day ? originalDate : day;
     byId("unknown-date").checked = false;
     const expensePaise = voiceDraft?.expensePaise ?? completion?.expensePaise;
     byId("expense").value = expensePaise != null ? (expensePaise / 100).toFixed(2) : "";
@@ -1043,8 +1045,11 @@
     if (activity && (byId("next-due").validity.badInput || (activity.nextDueOn && !calendarDay(activity.nextDueOn)))) {
       return invalid("dueError", "next-due");
     }
-    if (entry && (!calendarDay(entry.completedOn) || entry.completedOn > today())) {
-      return invalid("completionError", "completed-on");
+    if (entry) {
+      const date = entry.completedOn;
+      if (!calendarDay(date) || (date !== editorState.originalDate && date > today())) {
+        return invalid("completionError", "completed-on");
+      }
     }
     if (entry && Number.isNaN(entry.expensePaise)) return invalid("expenseError", "expense");
     return { activity, entry };
@@ -1378,10 +1383,10 @@
     if (exact.length) return exact;
     const tokens = [...voiceTokens(query)];
     if (!tokens.length) return [];
-    const matches = activities.map((activity) => ({ activity, words: voiceTokens(activity.name) }))
-      .filter(({ words }) => tokens.every((token) => words.has(token)));
-    const closest = Math.min(...matches.map(({ words }) => words.size));
-    return matches.filter(({ words }) => words.size === closest).map(({ activity }) => activity);
+    return activities.filter((activity) => {
+      const words = voiceTokens(activity.name);
+      return tokens.every((token) => words.has(token));
+    });
   }
 
 
@@ -1391,6 +1396,7 @@
   const speechLocale = () => byId("voice-language").value + "-IN";
   const speechType = () => window.SpeechRecognition || window.webkitSpeechRecognition;
   const speechOptions = () => ({ langs: [speechLocale()], processLocally: true });
+  const isCurrentSpeech = (request) => request === speechRequest && byId("voice").open;
 
   function voiceStatus(key) {
     const status = byId("voice-status");
@@ -1458,7 +1464,7 @@
     voiceStatus("checkingSpeech");
     try {
       const availability = await Speech.available(options);
-      if (request !== speechRequest) return;
+      if (!isCurrentSpeech(request)) return;
       if (availability !== "available") {
         const downloadable = availability === "downloadable" && typeof Speech.install === "function";
         install.hidden = !downloadable;
@@ -1474,10 +1480,10 @@
       current.maxAlternatives = 1;
       let handled = false;
       current.onstart = () => {
-        if (request === speechRequest && !handled) voiceStatus("listening");
+        if (isCurrentSpeech(request) && !handled) voiceStatus("listening");
       };
       current.onresult = (event) => {
-        if (request !== speechRequest) return;
+        if (!isCurrentSpeech(request)) return;
         const result = event.results[event.resultIndex];
         if (!result?.isFinal) return;
         const text = result[0].transcript.trim();
@@ -1491,7 +1497,7 @@
         voiceStatus("speechReady");
       };
       current.onerror = ({ error }) => {
-        if (request !== speechRequest) return;
+        if (!isCurrentSpeech(request)) return;
         handled = true;
         const message = {
           "not-allowed": "speechDenied", "no-speech": "speechNone",
@@ -1500,7 +1506,7 @@
         voiceStatus(message ?? "speechFailed");
       };
       current.onend = () => {
-        if (request !== speechRequest) return;
+        if (!isCurrentSpeech(request)) return;
         recognition = null;
         listeningButton(false);
         if (!handled) voiceStatus("speechNone");
@@ -1510,12 +1516,12 @@
       listeningButton(true);
       current.start();
     } catch (error) {
-      if (request !== speechRequest) return;
+      if (!isCurrentSpeech(request)) return;
       recognition = null;
       listeningButton(false);
       voiceStatus(error.name === "NotAllowedError" ? "speechDenied" : "speechUnavailable");
     } finally {
-      if (request === speechRequest) start.disabled = false;
+      if (isCurrentSpeech(request)) start.disabled = false;
     }
   }
 
@@ -1529,11 +1535,11 @@
     voiceStatus("packDownloading");
     try {
       const ready = await Speech.install(speechOptions());
-      if (request === speechRequest) voiceStatus(ready ? "packInstalled" : "packFailed");
+      if (isCurrentSpeech(request)) voiceStatus(ready ? "packInstalled" : "packFailed");
     } catch {
-      if (request === speechRequest) voiceStatus("packFailed");
+      if (isCurrentSpeech(request)) voiceStatus("packFailed");
     } finally {
-      if (request === speechRequest) byId("start-listening").disabled = false;
+      if (isCurrentSpeech(request)) byId("start-listening").disabled = false;
     }
   }
 
