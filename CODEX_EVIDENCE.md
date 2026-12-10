@@ -1,6 +1,6 @@
 # WHENLAST AI · Codex Evidence Pack
 
-This pack traces the project from problem definition through documentation. Stage 1 through Stage 5 are approved and merged. Stage 6 is open for review. **Stages 7 and 8 are pending.** The documentation was checked against `main` at `c054f18b68365c32a900bc0c5698a5ffbf55c1d5`. [Verified base](https://github.com/mrtechnorepairshop/whenlast-ai/tree/c054f18b68365c32a900bc0c5698a5ffbf55c1d5)
+This pack traces the project from problem definition through release preparation. Stages 1 through 6 are approved and merged. Stage 7 prepared a draft `v1.0.0` for human approval. **Stage 8 is pending.** The packaged app was checked against `main` at `ce409e7276c12605f50522030cb278be7f671f4b`. [Verified base](https://github.com/mrtechnorepairshop/whenlast-ai/tree/ce409e7276c12605f50522030cb278be7f671f4b)
 
 ## Stages and Git history
 
@@ -11,11 +11,11 @@ This pack traces the project from problem definition through documentation. Stag
 | 3 · Build | Built the standalone dashboard, history, manual recording and storage. Added Liquid Glass styling and optional on-device voice in a separate enhancement. Both approved and merged. [Evidence](evidence/03-build.md) | [Build `7d3f8a4`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/7d3f8a40d0ee4fc226678a30b2b688cf77539df6) · [PR #3](https://github.com/mrtechnorepairshop/whenlast-ai/pull/3) · [Enhancement `f6255b6`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/f6255b6a3d76ccdffdc6062395729ab1536a7f4b) · [PR #4](https://github.com/mrtechnorepairshop/whenlast-ai/pull/4) |
 | 4 · Test | Added a repeatable browser suite, manual Cloud Chrome checks and three reproduced fixes. Approved and merged. [Evidence](evidence/04-test.md) | [Tests and fixes `9aad42a`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/9aad42a726cf82217fecb50cdbceda7b3887b3b1) · [PR #5](https://github.com/mrtechnorepairshop/whenlast-ai/pull/5) |
 | 5 · Review | Recorded issue severity, fixed confirmed gaps, measured search cost and assessed release readiness. Approved and merged. [Evidence](evidence/05-review.md) | [Review and fixes `13da647`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/13da6478afec72b5a156eea277bf65293ab0c37b) · [PR #6](https://github.com/mrtechnorepairshop/whenlast-ai/pull/6) |
-| 6 · Document | Prepared the README, evidence pack and user guide. Verified them against source and reran the existing browser suite. Awaiting owner review. [Evidence](evidence/06-document.md) | [Documentation `3292318`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/329231874f4b70c3306fff431256b231c01bc189) · [PR #7](https://github.com/mrtechnorepairshop/whenlast-ai/pull/7) |
-| 7 | **Pending owner approval.** | — |
+| 6 · Document | Prepared the README, evidence pack and user guide. Verified them against source and reran the existing browser suite. Approved and merged. [Evidence](evidence/06-document.md) | [Documentation `3292318`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/329231874f4b70c3306fff431256b231c01bc189) · [PR #7](https://github.com/mrtechnorepairshop/whenlast-ai/pull/7) |
+| 7 · Ship | Packaged the unchanged HTML, guide and release notes. Tested the extracted app and prepared a draft release. Publication awaits human approval. [Evidence](evidence/07-ship.md) | Branch `stage-7-ship` |
 | 8 | **Pending.** | — |
 
-The owner confirmed approval at the documented stage gates. GitHub recorded the corresponding merges for PRs #1–#6. Their GitHub review lists returned no formal review submissions, so the owner’s stage approvals and GitHub’s merge status are recorded as separate facts.
+The owner confirmed approval at the documented stage gates. GitHub recorded the corresponding merges for PRs #1–#7. Stage 6 recorded that review lists for PRs #1–#6 returned no formal review submissions, so the owner’s stage approvals and GitHub’s merge status are recorded as separate facts.
 
 ## Codex use and model information
 
@@ -27,8 +27,9 @@ The owner confirmed approval at the documented stage gates. GitHub recorded the 
 | 4 | Codex built a Python `unittest` and Playwright suite. It exercised isolated profiles, browser clocks, network observation, simulated speech and viewports. Cloud Browser supported manual keyboard and pointer checks. Git and GitHub tools recorded the work. [Stage 4 evidence](evidence/04-test.md) |
 | 5 | Codex traced the application and tests, reproduced and retested focused cases in Chromium, and measured baseline and candidate render times. Node checked script syntax, localized messages and CSS integrity. [Stage 5 evidence](evidence/05-review.md) |
 | 6 | Codex used Git, GitHub metadata and review-list queries, shell-based source inspection, Markdown editing and link checks. Playwright reran the existing Chromium suite against the documentation baseline. [Stage 6 evidence](evidence/06-document.md) |
+| 7 | Codex used Cloud Runtime guidance, Git, GitHub CLI and the connector. Python packaged and checked the assets. Playwright reran the browser suite against the extracted HTML. [Stage 7 evidence](evidence/07-ship.md) |
 
-The recorded product is Codex. Exact model IDs, model versions and reasoning-effort levels are unavailable in the recorded evidence for Stages 1–6. Sampling settings are also unverified. Tool and browser versions in the reports describe the verification environment.
+The recorded product is Codex. Exact model IDs, model versions and reasoning-effort levels are unavailable in the recorded evidence for Stages 1–7. Sampling settings are also unverified. Tool and browser versions in the reports describe the verification environment.
 
 ## Prompt decisions that shaped the product
 
@@ -41,6 +42,7 @@ The following are summaries of project instructions. The Stage 2 evidence retain
 | Test repeatably and distinguish owner observations, simulations and physical-device verification. | Keep synthetic Playwright tests in Git and record manual observations separately. Preserve stored data and old backups. |
 | Review issues by severity and verify fixes before assessing release readiness. | Reproduce the specific failures, add focused tests and compare broad-search performance on the same desktop environment. Keep the mobile release verification gate open. |
 | Document the product, evidence and operation using verified project records. | Cite the actual code, tests and merged PRs. Mark unknown capabilities and pending stages explicitly. |
+| Prepare the first downloadable release, with human approval before publication. | Copy the approved HTML byte for byte. Package the usage material and publishable checksums as draft assets. Keep the mobile verification gate open. |
 
 Selected project prompt excerpts show the checks that mattered after planning.
 
@@ -48,6 +50,8 @@ Selected project prompt excerpts show the checks that mattered after planning.
 - Stage 4 · “Distinguish simulated tests from real device tests.” The test report records the two sources of evidence separately.
 - Stage 5 · “Preserve the approved design, existing functionality and data compatibility.” The comparison covered stylesheet integrity and the original Stage 3 backup.
 - Stage 6 · “Verify all documentation against the actual implementation.” The documentation branch cites source, tests and merged history.
+
+- Stage 7 · “Ensure the final release will correspond to the approved main branch.” The draft targets `main`. Verify the staged asset contents against the approved merge before publication.
 
 ## Bugs found and fixed
 
@@ -64,6 +68,7 @@ Selected project prompt excerpts show the checks that mattered after planning.
 | Stage 4 final Chromium run | 29 | 0 | 1 | [Stage 4 report](evidence/04-test.md#results) |
 | Stage 5 final Chromium run | 34 | 0 | 1 | [Stage 5 before and after](evidence/05-review.md#before-and-after) |
 | Stage 6 rerun on the merged Stage 5 app | 34 | 0 | 1 | [Stage 6 verification](evidence/06-document.md#verification-results) |
+| Stage 7 rerun from the extracted release ZIP | 34 | 0 | 1 | [Stage 7 verification](evidence/07-ship.md#application-verification) |
 
 The direct local-file test was skipped because of the managed Chromium policy. The other cases cover browser storage, history, old backup import, failure recovery, narrow-screen layouts, the typed fallback and simulated speech behavior.
 
@@ -73,5 +78,5 @@ Stage 5 alternated the baseline and candidate in headless desktop Chromium. Broa
 
 - The owner reported that a desktop build opened, basic recording worked, previous data was visible and the microphone worked on one device. Its browser version, speaking language and internet state were unspecified. [Owner confirmation](evidence/04-test.md#manual-and-owner-checks)
 - Codex’s manual Cloud Chrome check used keyboard navigation, saved a synthetic activity, reloaded its history and found its date through a typed voice query. The browser reported that no local read-aloud voice was available. [Manual browser checks](evidence/04-test.md#manual-and-owner-checks)
-- Physical Android and iPhone opening, offline reopening, persistence and backup recovery are still pending. The automated native capability probe reported downloadable English and Hindi packs, Marathi unavailable and no local playback voices in its environment. That probe did not exercise native audio. Per-language recognition and offline speech remain unverified. [Release readiness](evidence/05-review.md#release-readiness)
+- Physical Android and iPhone opening, offline reopening, persistence and backup recovery are still pending. The automated native capability probe reported downloadable English and Hindi packs, Marathi unavailable and no local playback voices in its environment. That probe did not exercise native audio. Per-language recognition and offline speech remain unverified. [Release readiness](evidence/07-ship.md#publication-gate)
 - Stage 1’s user research questions and product hypotheses remain proposals for validation. This pack contains no adoption study or uniqueness finding. [Stage 1 findings](evidence/01-understand.md)

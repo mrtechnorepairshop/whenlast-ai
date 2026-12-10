@@ -4,11 +4,11 @@ WHENLAST keeps a record of when you last did a task. The steps below use the Eng
 
 ## Open the application
 
-1. Open the app file on GitHub and select **Download raw file**. [whenlast.html](../whenlast.html)
+1. Download **whenlast.html** from the release assets, or download **whenlast-v1.0.0.zip** and extract it. If you are reading this guide from the extracted ZIP, the HTML is already in its top-level folder. [GitHub Releases](https://github.com/mrtechnorepairshop/whenlast-ai/releases)
 2. Open the saved HTML file in a desktop browser that runs local HTML and JavaScript. The browser’s **Open File** command also works where local files are allowed.
 3. Use one open copy at a time. Return to the same saved file in the same browser profile to find your records.
 
-Internet access is needed for the download. Once loaded in a compatible browser, typing, recording, searching and backing up through the app use local browser features. Physical Android and iPhone file opening, storage and offline reopening still need verification. A browser or system file preview may block the app from running. [Tested paths](../README.md#verification-and-known-limitations)
+Internet access is needed for the download. Once loaded in a compatible browser, typing, recording, searching and backing up through the app use local browser features. Physical Android and iPhone file opening, storage and offline reopening still need verification. A browser or system file preview may block the app from running. [Tested paths](../RELEASE_NOTES.md#compatibility-and-verification)
 
 ## Add and find an activity
 
@@ -84,4 +84,4 @@ Open **Settings → Language** and choose **English**, **मराठी** or **
 | Saved data could not be read | Open Settings and select **Download damaged data** if you want a copy for recovery. Then use **Restore JSON** with a backup that the app can validate. |
 | The backup is rejected | Choose a supported WHENLAST JSON backup. The app checks the format, contents and 1 MiB size limit before replacement. Keep the original file while you look for another backup. |
 
-[Project README](../README.md) · [Review and verification](../evidence/05-review.md)
+[Release notes](../RELEASE_NOTES.md) · [Project README](https://github.com/mrtechnorepairshop/whenlast-ai#readme)

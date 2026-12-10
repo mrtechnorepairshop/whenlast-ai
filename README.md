@@ -4,7 +4,7 @@ WHENLAST helps you answer **“When did I last do this?”**. Tasks such as serv
 
 The first audience is people who track household upkeep or arrange their own bike servicing. Example activities include replacing a filter or gas cylinder, getting an AC serviced, and checking when a recurring bill was last paid. One person manages their records on their own device.
 
-[User guide](docs/USER_GUIDE.md) · [Codex Evidence Pack](CODEX_EVIDENCE.md) · [Development plan](PLAN.md)
+[Release notes](RELEASE_NOTES.md) · [User guide](docs/USER_GUIDE.md) · [Codex Evidence Pack](CODEX_EVIDENCE.md) · [Development plan](PLAN.md)
 
 ## What you can do
 
@@ -17,14 +17,14 @@ The first audience is people who track household upkeep or arrange their own bik
 
 The Liquid Glass interface uses native CSS for frosted cards, soft gradients, translucent dialogs and floating navigation. It adapts the card layout to the window width and supports visible keyboard focus and reduced motion. The tested widths and browser are listed below.
 
-## Open and use
+## Download and open
 
-1. Open the app file on GitHub and choose **Download raw file**. [whenlast.html](whenlast.html)
-2. Open the downloaded HTML file in a compatible desktop browser. Keep the same copy and browser profile, and use one open copy at a time.
-3. Select **Add activity** and enter a name such as **Bike service**. Choose the date and category, then select **Save**.
-4. Use the search field or category filter to find it later. Select **View history** to change an entry or add a past completion.
+1. Under **Assets** on GitHub, download **whenlast.html** or **whenlast-v1.0.0.zip**. The ZIP also includes the guide and release notes. The assets become public when the release is published. [GitHub Releases](https://github.com/mrtechnorepairshop/whenlast-ai/releases)
+2. If you chose the ZIP, extract it first. Open **whenlast.html** in a desktop browser that allows local HTML files and JavaScript.
+3. Select **Add activity**, enter a name such as **Bike service**, choose the date and category, then select **Save**.
+4. Find it with **Search activities** or the category filter. Use **View history** to see or edit past completions.
 
-The app runs as a single file using browser features. Internet access is needed to download the file. The app itself requires no installation, account, hosted service, domain or paid service. The current file is available in the repository as a review candidate. Versioned release verification is pending. [Release readiness](evidence/05-review.md#release-readiness)
+Use one open copy at a time and return to the same file and browser profile. The app needs internet access for the download and uses local browser features to run. There is no installation, account, paid service or API key. **SHA256SUMS.txt** lists SHA-256 values for the HTML and ZIP. [Release notes](RELEASE_NOTES.md) · [Package verification](evidence/07-ship.md#package-verification)
 
 ## Voice entry and search
 
@@ -58,7 +58,7 @@ The app stores activity records in the current browser profile where storage is 
 
 ## Verification and known limitations
 
-On desktop Chromium, the Stage 5 regression suite recorded **34 passed, 0 failed and 1 skipped** across 35 cases. It covered core recording and history, backup compatibility, storage failures, typed input, simulated speech events and responsive layouts at 320, 390, 768 and 1440 CSS pixels. The managed browser blocked the direct `file://` test. The project owner separately confirmed desktop opening, basic recording, visibility of existing records and a working microphone on one device. [Stage 4 manual checks](evidence/04-test.md#manual-and-owner-checks) · [Stage 5 regression and release assessment](evidence/05-review.md)
+The Stage 7 regression run on the HTML extracted from the release ZIP recorded **34 passed, 0 failed and 1 skipped** across 35 desktop Chromium cases. It covered core recording and history, backup compatibility, storage failures, typed input, simulated speech events and responsive layouts at 320, 390, 768 and 1440 CSS pixels. The managed browser blocked the direct `file://` test. The project owner separately confirmed desktop opening, basic recording, visibility of existing records and a working microphone on one device. [Stage 4 manual checks](evidence/04-test.md#manual-and-owner-checks) · [Stage 7 results and release readiness](evidence/07-ship.md)
 
 - Physical Android and iPhone download, offline reopening, persistence and backup recovery remain unverified. Desktop viewport emulation measures the layout.
 - Native recognition and read-aloud availability vary. An on-device capability query on the test Chromium reported downloadable English and Hindi voice recognition packs, Marathi unavailable, and no local read-aloud voices. Native speech in every language and offline speech remain unverified.
