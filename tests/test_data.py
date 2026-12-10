@@ -108,6 +108,28 @@ class DataTests(BrowserCase):
         self.assertNotIn("unknown", saved)
         self.assertNotIn("extra", saved["completions"][0])
 
+    def test_restore_rejects_records_that_exceed_the_size_cap_after_normalizing(self):
+        context = self.context()
+        self.seed(context, snapshot(activity("Keep my records", "keep")))
+        page = self.page(context)
+        before = self.raw_storage(page)
+        self.settings(page)
+        incoming = activity("Compact backup", "imported")
+        incoming["completions"] = [
+            {"id": f"item-{index:05}", "completedOn": "2026-12-09"}
+            for index in range(16000)
+        ]
+        payload = json.dumps(snapshot(incoming), separators=(",", ":")).encode()
+        self.assertLess(len(payload), 1024 * 1024)
+        for entry in incoming["completions"]:
+            entry["expensePaise"] = None
+        expanded = json.dumps(snapshot(incoming), separators=(",", ":")).encode()
+        self.assertGreater(len(expanded), 1024 * 1024)
+        self.import_backup(page, payload)
+        expect(page.locator("#settings-error")).to_contain_text("larger than 1 MB", timeout=1200)
+        expect(page.locator("#restore-preview")).to_be_hidden()
+        self.assertEqual(self.raw_storage(page), before)
+
     def test_quota_failure_keeps_existing_snapshot_pending_form_and_restore(self):
         context = self.context()
         self.seed(context, snapshot(activity("Existing", "existing")))

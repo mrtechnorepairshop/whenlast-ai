@@ -707,17 +707,30 @@
   }
 
   const intlLocale = () => language + "-IN";
-  const number = (value) => new Intl.NumberFormat(intlLocale()).format(value);
-  const dateLabel = (value, options = { dateStyle: "medium" }) => new Intl.DateTimeFormat(
-    intlLocale(), { ...options, timeZone: "UTC" },
-  ).format(calendarDay(value));
+  const localeFormats = new Map();
+  function displayFormats() {
+    if (!localeFormats.has(language)) {
+      const locale = intlLocale();
+      localeFormats.set(language, {
+        number: new Intl.NumberFormat(locale),
+        amount: new Intl.NumberFormat(locale, { style: "currency", currency: "INR" }),
+        date: new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }),
+        heroDate: new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }),
+        names: new Intl.Collator(locale),
+      });
+    }
+    return localeFormats.get(language);
+  }
+
+  const number = (value) => displayFormats().number.format(value);
+  const dateLabel = (value) => displayFormats().date.format(calendarDay(value));
 
   function amountLabel(paise) {
-    return new Intl.NumberFormat(intlLocale(), { style: "currency", currency: "INR" }).format(paise / 100);
+    return displayFormats().amount.format(paise / 100);
   }
 
   function parseExpense(value) {
-    const normalized = value.trim().replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966));
+    const normalized = arabicDigits(value.trim());
     if (!normalized) return null;
     if (!/^\d{1,7}(?:\.\d{1,2})?$/.test(normalized)) return NaN;
     const [rupees, paise = ""] = normalized.split(".");
@@ -861,7 +874,7 @@
     const sorted = visible.map((activity) => ({ activity, last: lastDate(activity) }));
     sorted.sort((left, right) => {
       if (left.last !== right.last) return left.last < right.last ? 1 : -1;
-      return left.activity.name.localeCompare(right.activity.name, intlLocale());
+      return displayFormats().names.compare(left.activity.name, right.activity.name);
     });
     byId("cards").replaceChildren(...sorted.map(({ activity }) => card(activity)));
     byId("activity-count").textContent = all.length
@@ -871,7 +884,7 @@
     byId("empty-title").textContent = t(filtered ? "noMatches" : "emptyTitle");
     byId("empty-description").textContent = t(filtered ? "noMatchesDescription" : "emptyDescription");
     byId("clear-filters").hidden = !filtered;
-    byId("hero-date").textContent = dateLabel(currentDay, { weekday: "long", day: "numeric", month: "long" });
+    byId("hero-date").textContent = displayFormats().heroDate.format(calendarDay(currentDay));
   }
 
   function historyItem(activity, completion) {
@@ -1201,6 +1214,7 @@
     try {
       const candidate = readSnapshot(await file.text());
       if (request !== restoreRequest) return;
+      if (sizeOf(JSON.stringify(candidate)) > fileLimit) throw new Error("tooLarge");
       previewData = candidate;
       renderRestorePreview();
       byId("cancel-restore").focus();
@@ -1257,6 +1271,9 @@
   };
   const expenseMarkers = "spent|paid|cost(?: me)?|expense|खर्च(?: झाला| हुआ)?|लागत";
   const rupees = "rupees?|inr|रुपये|रुपए|रुपया";
+  const estimatedExpense = "(about|around|roughly|approximately|अंदाजे|सुमारे|जवळपास|लगभग|करीब|क़रीब)\\s+";
+  const spokenCurrency = "(" + rupees + "|dollars?|usd|euros?|eur|pounds?|gbp|डॉलर|डॉलर्स|यूरो)";
+  const isRupee = new RegExp("^(?:" + rupees + ")$", "iu");
 
   function arabicDigits(text) {
     return text.replace(/[०-९]/g, (digit) => String(digit.charCodeAt(0) - 0x0966));
@@ -1287,10 +1304,15 @@
   function removeSpokenExpense(text, amounts) {
     const word = "(?:" + [...Object.keys(numberWords), "hundred", "सौ", "and"].join("|") + ")";
     const value = "(?:[0-9]+(?:[.,][0-9]+)*|" + word + "(?:[ -]+" + word + "){0,5})";
-    const expression = new RegExp("(^|[^\\p{L}\\p{M}\\p{N}₹+\\-.,])(?:(?:₹|" + expenseMarkers + ")\\s*:?\\s*₹?\\s*(" +
-      value + ")(?:\\s*(?:" + rupees + "))?|(" + value + ")\\s*(?:" + rupees + "))(?=$|[\\s,;.!?।])", "giu");
-    return text.replace(expression, (_, before, afterMarker, beforeCurrency) => {
-      amounts.push(amountFromSpeech(afterMarker ?? beforeCurrency));
+    const marked = "(?:" + estimatedExpense + ")?(?:₹|" + expenseMarkers + ")\\s*:?\\s*₹?\\s*(?:" + estimatedExpense + ")?(" +
+      value + ")(?:\\s*" + spokenCurrency + ")?";
+    const suffixed = "(?:" + estimatedExpense + ")?(" + value + ")\\s*" + spokenCurrency;
+    const expression = new RegExp("(^|[^\\p{L}\\p{M}\\p{N}₹+\\-.,])(?:" + marked + "|" + suffixed +
+      ")(?=$|[\\s,;.!?।])", "giu");
+    return text.replace(expression, (_, before, leadingEstimate, markedEstimate, markedAmount, markedCurrency, suffixEstimate, suffixAmount, suffixCurrency) => {
+      const currency = markedCurrency ?? suffixCurrency;
+      const uncertain = leadingEstimate || markedEstimate || suffixEstimate || (currency && !isRupee.test(currency));
+      amounts.push(uncertain ? NaN : amountFromSpeech(markedAmount ?? suffixAmount));
       return before;
     }).replace(new RegExp("[,;।]\\s*(?:" + expenseMarkers + "|₹)(?=$|\\s).*", "iu"), "");
   }
@@ -1381,7 +1403,7 @@
   function matchVoiceQuery(query, activities) {
     const exact = activities.filter((activity) => folded(activity.name) === folded(query.trim()));
     if (exact.length) return exact;
-    const tokens = [...voiceTokens(query)];
+    const tokens = [...voiceTokens(query.replace(/\blast\s+time\b/giu, " "))];
     if (!tokens.length) return [];
     return activities.filter((activity) => {
       const words = voiceTokens(activity.name);
@@ -1396,7 +1418,7 @@
   const speechLocale = () => byId("voice-language").value + "-IN";
   const speechType = () => window.SpeechRecognition || window.webkitSpeechRecognition;
   const speechOptions = () => ({ langs: [speechLocale()], processLocally: true });
-  const isCurrentSpeech = (request) => request === speechRequest && byId("voice").open;
+  const isCurrentSpeech = (request) => request === speechRequest && byId("voice").open && !document.hidden;
 
   function voiceStatus(key) {
     const status = byId("voice-status");
@@ -1566,6 +1588,7 @@
     const panel = byId("voice-answer");
     const latest = lastDate(activity);
     const title = element("h3", activity.name);
+    title.tabIndex = -1;
     const date = element(latest ? "time" : "p", latest ? dateLabel(latest) : t("noDate"), latest ? "date" : "hint");
     let spoken = t("answerNoDate", { name: activity.name });
     panel.replaceChildren(title);
@@ -1579,6 +1602,7 @@
     }
     if (window.speechSynthesis) panel.append(button("readAnswer", () => speakAnswer(spoken), "outline"));
     panel.hidden = false;
+    title.focus();
   }
 
   function submitVoice(event) {
@@ -1604,7 +1628,9 @@
       return;
     }
     const panel = byId("voice-answer");
-    panel.append(element("p", t(matches.length ? "chooseActivity" : "voiceNoMatch"), "hint"));
+    const message = element("p", t(matches.length ? "chooseActivity" : "voiceNoMatch"), "hint");
+    message.tabIndex = -1;
+    panel.append(message);
     if (matches.length) {
       const choices = element("div", "", "voice-choices");
       for (const activity of matches) {
@@ -1615,6 +1641,7 @@
       panel.append(choices);
     }
     panel.hidden = false;
+    (panel.querySelector("button") ?? message).focus();
   }
 
   byId("home-link").addEventListener("click", () => {
@@ -1672,7 +1699,13 @@
   document.querySelectorAll("[data-close]").forEach((node) => {
     node.addEventListener("click", () => node.closest("dialog").close());
   });
-  document.addEventListener("visibilitychange", refreshDay);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && byId("voice").open) {
+      cancelSpeech();
+      voiceStatus();
+    }
+    refreshDay();
+  });
   window.addEventListener("focus", refreshDay);
   setInterval(refreshDay, 30000);
 
