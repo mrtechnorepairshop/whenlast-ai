@@ -167,6 +167,41 @@ class VoiceTests(BrowserCase):
         self.submit_text(page, "Bike service")
         expect(page.locator("#voice-answer time")).to_have_attribute("datetime", "2026-12-09")
 
+    def test_voice_choice_keeps_keyboard_focus_inside_the_answer(self):
+        page = self.voice_page(activity(), activity("Red bike service", "red", "2026-12-07"))
+        self.open_voice(page, "search")
+        self.submit_text(page, "When did I last service my bike?")
+        bike = page.get_by_role("button", name="Bike service · Vehicle", exact=True)
+        expect(bike).to_be_focused(timeout=1200)
+        page.keyboard.press("Enter")
+        expect(page.locator("#voice-answer h3")).to_be_focused()
+        page.keyboard.press("Tab")
+        expect(page.get_by_role("button", name="Read answer aloud")).to_be_focused()
+
+    def test_voice_lookup_understands_last_time_in_a_question(self):
+        page = self.voice_page(activity())
+        self.open_voice(page, "search")
+        self.submit_text(page, "When was the last time I serviced my bike?")
+        expect(page.locator("#voice-answer time")).to_have_attribute("datetime", "2026-12-09", timeout=1200)
+
+    def test_uncertain_or_non_inr_voice_expense_is_left_blank(self):
+        page = self.voice_page()
+        for phrase in ("Today bike service, spent about 800 rupees.",
+                       "आज बाईकची सर्व्हिस केली, खर्च सुमारे ८०० रुपये.",
+                       "आज बाइक की सर्विस कराई, खर्च लगभग ८०० रुपये।",
+                       "Today bike service, around ₹800.",
+                       "Today bike service, paid 800 dollars."):
+            with self.subTest(phrase=phrase):
+                self.open_voice(page, "entry")
+                self.submit_text(page, phrase)
+                try:
+                    expect(page.locator("#completed-on")).to_have_value("2026-12-10")
+                    expect(page.locator("#expense")).to_have_value("", timeout=1200)
+                    expect(page.locator("#name")).not_to_have_value("")
+                finally:
+                    page.locator("#editor .close").click()
+                self.assertIsNone(self.data(page))
+
     def test_permissions_pack_install_and_cancellation_are_explicit(self):
         page = self.voice_page()
         self.open_voice(page, "search")
@@ -204,6 +239,33 @@ class VoiceTests(BrowserCase):
         expect(page.locator("#voice")).to_be_hidden()
         expect(page.locator("#start-listening")).to_be_enabled()
         self.assertEqual(page.evaluate("testSpeech.starts"), [], "Closed dialog must never start microphone")
+
+    def test_hiding_the_page_aborts_capture_and_prevents_a_pending_start(self):
+        page = self.voice_page()
+        self.open_voice(page, "entry")
+        page.locator("#start-listening").click()
+        expect(page.locator("#voice-status")).to_have_text("Listening…")
+        page.evaluate("""() => {
+          Object.defineProperty(document, 'hidden', {configurable: true, value: true});
+          document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+        self.assertEqual(page.evaluate("testSpeech.aborted"), 1)
+        expect(page.locator("#start-listening")).to_have_attribute("aria-pressed", "false")
+
+        page.evaluate("""() => {
+          delete document.hidden;
+          testSpeech.availability = 'pending';
+        }""")
+        page.locator("#start-listening").click()
+        expect(page.locator("#voice-status")).to_contain_text("Checking")
+        page.wait_for_function("() => typeof testSpeech.resolve === 'function'")
+        page.evaluate("""() => {
+          Object.defineProperty(document, 'hidden', {configurable: true, value: true});
+          testSpeech.resolve('available');
+          document.dispatchEvent(new Event('visibilitychange'));
+        }""")
+        expect(page.locator("#start-listening")).to_be_enabled()
+        self.assertEqual(len(page.evaluate("testSpeech.starts")), 1)
 
     def test_unsupported_speech_has_an_offline_typed_fallback(self):
         context = self.context()

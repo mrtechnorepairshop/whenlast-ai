@@ -5,7 +5,7 @@ Remember when you last completed a task. Record it in one place, find the date l
 ## Open the app
 
 1. Download [whenlast.html](whenlast.html) using GitHub's **Download raw file** action.
-2. Open the downloaded file in a browser. Keep that copy and use the same browser profile when you return.
+2. Open the downloaded file in a browser. Keep that copy, use the same browser profile when you return, and work in one open copy at a time.
 3. Choose **Add activity**. Use **Log today** on its card the next time you complete it. Open **View history** to review or correct past entries.
 
 The app is a single file with no sign-in, server or runtime network requests. Phone layout was checked in desktop browser emulation. Opening the downloaded file and keeping records on physical Android and iPhone devices still need verification.
@@ -35,4 +35,4 @@ python3 -B -m unittest discover -s tests -v
 
 The tests use an installed `chromium` executable when found. Set `WHENLAST_CHROMIUM` to select a specific executable. The suite uses synthetic data in separate browser profiles. The direct-file case reports a skip if browser policy blocks local files. The compatibility case uses Git history from the original build.
 
-[Development plan](PLAN.md) · [Build evidence](evidence/03-build.md) · [Stage 4 test report](evidence/04-test.md)
+[Development plan](PLAN.md) · [Build evidence](evidence/03-build.md) · [Stage 4 test report](evidence/04-test.md) · [Stage 5 review](evidence/05-review.md)
