@@ -1,6 +1,6 @@
 # WHENLAST AI · Codex Evidence Pack
 
-This pack traces the project from problem definition through documentation. Stage 1 through Stage 5 are approved and merged. Stage 6 is prepared for review. **Stages 7 and 8 are pending.** The documentation was checked against `main` at `c054f18b68365c32a900bc0c5698a5ffbf55c1d5`. [Verified base](https://github.com/mrtechnorepairshop/whenlast-ai/tree/c054f18b68365c32a900bc0c5698a5ffbf55c1d5)
+This pack traces the project from problem definition through documentation. Stage 1 through Stage 5 are approved and merged. Stage 6 is open for review. **Stages 7 and 8 are pending.** The documentation was checked against `main` at `c054f18b68365c32a900bc0c5698a5ffbf55c1d5`. [Verified base](https://github.com/mrtechnorepairshop/whenlast-ai/tree/c054f18b68365c32a900bc0c5698a5ffbf55c1d5)
 
 ## Stages and Git history
 
@@ -11,7 +11,7 @@ This pack traces the project from problem definition through documentation. Stag
 | 3 · Build | Built the standalone dashboard, history, manual recording and storage. Added Liquid Glass styling and optional on-device voice in a separate enhancement. Both approved and merged. [Evidence](evidence/03-build.md) | [Build `7d3f8a4`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/7d3f8a40d0ee4fc226678a30b2b688cf77539df6) · [PR #3](https://github.com/mrtechnorepairshop/whenlast-ai/pull/3) · [Enhancement `f6255b6`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/f6255b6a3d76ccdffdc6062395729ab1536a7f4b) · [PR #4](https://github.com/mrtechnorepairshop/whenlast-ai/pull/4) |
 | 4 · Test | Added a repeatable browser suite, manual Cloud Chrome checks and three reproduced fixes. Approved and merged. [Evidence](evidence/04-test.md) | [Tests and fixes `9aad42a`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/9aad42a726cf82217fecb50cdbceda7b3887b3b1) · [PR #5](https://github.com/mrtechnorepairshop/whenlast-ai/pull/5) |
 | 5 · Review | Recorded issue severity, fixed confirmed gaps, measured search cost and assessed release readiness. Approved and merged. [Evidence](evidence/05-review.md) | [Review and fixes `13da647`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/13da6478afec72b5a156eea277bf65293ab0c37b) · [PR #6](https://github.com/mrtechnorepairshop/whenlast-ai/pull/6) |
-| 6 · Document | Prepared the README, evidence pack and user guide. Verified them against source and reran the existing browser suite. Awaiting owner review. [Evidence](evidence/06-document.md) | Branch `stage-6-document` |
+| 6 · Document | Prepared the README, evidence pack and user guide. Verified them against source and reran the existing browser suite. Awaiting owner review. [Evidence](evidence/06-document.md) | [Documentation `3292318`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/329231874f4b70c3306fff431256b231c01bc189) · [PR #7](https://github.com/mrtechnorepairshop/whenlast-ai/pull/7) |
 | 7 | **Pending owner approval.** | — |
 | 8 | **Pending.** | — |
 

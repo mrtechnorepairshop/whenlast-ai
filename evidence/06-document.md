@@ -2,7 +2,7 @@
 
 **Date** · 10 December 2026
 
-**Status** · Documentation prepared on `stage-6-document` for owner review. Stage 7 and Stage 8 are pending.
+**Status** · Documentation committed on `stage-6-document` and open for owner review against `main`. Stage 7 and Stage 8 are pending. [Documentation `3292318`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/329231874f4b70c3306fff431256b231c01bc189) · [PR #7](https://github.com/mrtechnorepairshop/whenlast-ai/pull/7)
 
 ## Inputs checked
 
@@ -39,6 +39,7 @@ The Stage 6 offline test started with 250 records. Over five samples, median DOM
 | Review records | Read GitHub metadata for PRs #1–#6. Retrieved review states with `gh api --paginate "repos/mrtechnorepairshop/whenlast-ai/pulls/$pr/reviews" --jq '. | map(.state) | tostring'`. |
 | Source and documentation | Inspected implementation and tests using `rg` and `sed`. Wrote Markdown in the checkout, used Python to check Markdown links and headings and validate Git references, and used Node to parse the inline script and compare documented controls with the message dictionary. Ran `git diff --check`, `git diff --exit-code` on the approved files, and `sha256sum whenlast.html`. |
 | Browser verification | Ran `python3 -B -u -m unittest discover -s tests -v` with the installed Chromium and Playwright. |
+| Delivery | Used `git add`, `git diff --cached --check`, `git commit` and `git push -u origin stage-6-document`. Opened the pull request through the GitHub connector and added its verified link to the evidence. |
 | Codex settings | Codex used the managed Cloud workspace, shell, GitHub connector, GitHub CLI, Python, Node and Playwright. Exact model ID, reasoning level and sampling settings were not visible. |
 
 No additional usability interviews, physical-device checks or release publication took place in Stage 6.
