@@ -75,3 +75,5 @@ python3 -B -m unittest discover -s tests -v
 ```
 
 The suite uses a system Chromium if one is available. Set `WHENLAST_CHROMIUM` to choose another executable. Backup compatibility testing uses Git history from the original Stage 3 build. [Browser tests](tests) · [Documentation verification](evidence/06-document.md)
+
+GitHub Actions runs these checks on pull requests to `main` and pushes to `main`. A successful run provides the checked HTML, ZIP and checksums for three days. [Automation evidence](evidence/08-automate.md)

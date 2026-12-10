@@ -2,7 +2,7 @@
 
 **Date** · 10 December 2026
 
-**Status** · `v1.0.0` is an unpublished GitHub draft targeting `main`. The verified files are available in the Stage 7 PR. GitHub asset attachment and final approval are pending. Stage 8 is pending. [PR #8](https://github.com/mrtechnorepairshop/whenlast-ai/pull/8) · [Draft release](https://github.com/mrtechnorepairshop/whenlast-ai/releases/tag/untagged-fa7181b5d11d89bf7bb4)
+**Preparation status at the time** · `v1.0.0` was an unpublished GitHub draft targeting `main`. The verified files are available in the Stage 7 PR. GitHub asset attachment and final approval are pending. [See the published release verification below](#published-release-verification). [PR #8](https://github.com/mrtechnorepairshop/whenlast-ai/pull/8) · [Draft release](https://github.com/mrtechnorepairshop/whenlast-ai/releases/tag/untagged-fa7181b5d11d89bf7bb4)
 
 ## Approved input
 

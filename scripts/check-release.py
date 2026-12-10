@@ -68,5 +68,8 @@ def create_candidate(destination):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="output directory outside the repository")
+    destination = parser.parse_args().destination.resolve()
+    if destination.is_relative_to(ROOT / "release"):
+        parser.error("Choose a destination outside the preserved release directory")
     verify_published_baseline()
-    create_candidate(parser.parse_args().destination)
+    create_candidate(destination)
