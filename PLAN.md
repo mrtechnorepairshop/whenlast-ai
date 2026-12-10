@@ -1,8 +1,8 @@
 # WHENLAST AI — Stage 2 of 8 · Development plan
 
-**Status** · Awaiting owner approval. The plan allows 48 hours from Stage 3 approval. Confirm the competition deadline and rules at kickoff.
+**Status** · Awaiting owner approval. Stage 3 begins after approval.
 
-[Stage 1 baseline on main](https://github.com/mrtechnorepairshop/whenlast-ai/blob/0a7725afc85e54784d2f28e9216a5359858261b6/evidence/01-understand.md) · [Stage 2 evidence and Codex record](evidence/02-plan.md)
+[Stage 1 findings](evidence/01-understand.md) · [Stage 2 evidence and Codex record](evidence/02-plan.md)
 
 ## 1. Product and MVP
 
@@ -23,7 +23,7 @@ Home uses one scrolling column with **Add activity**, search, category filter an
 
 ## 3. Technical plan and storage decision
 
-**Preferred candidate, pending the phone check.** One HTML file with embedded CSS, plain JavaScript and three translation dictionaries can load directly without a connection or build step. Use the release asset itself as the offline copy. Keep the app free of service workers, runtime libraries, remote assets and hosted services. The earlier local-server proposal adds setup for every phone user and is dropped.
+**Preferred candidate, pending the phone check.** One HTML file with embedded CSS, plain JavaScript and three translation dictionaries can load directly without a connection or build step. Use the release asset itself as the offline copy. Use no service workers, runtime libraries, remote assets, hosted services or paid dependencies. The earlier local-server proposal adds setup for every phone user and is dropped.
 
 A browser can deny `localStorage` to local files or give different files, opening methods or browser profiles different storage. Browser settings and data clearing can also remove access. The desktop storage probe and published browser limits are recorded in the evidence. Desktop results do not verify the phone file-opening flow. Verify the actual saved-file route, including any OS file preview, on Android Chrome and iPhone Safari before committing to mobile delivery. [MDN localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description)
 
@@ -34,15 +34,12 @@ A browser can deny `localStorage` to local files or give different files, openin
 
 The JSON document contains `format`, `schemaVersion`, `locale` and `activities[]`. Each activity has a stable ID, name, category, optional `nextDueOn` and a list of completions. Each completion has an ID, a `completedOn` date and optional `expensePaise` as integer paise. Store dates as `YYYY-MM-DD`. Derive the latest date and elapsed days from the history and the device's current local calendar day. Reject invalid or future dates for new completions. Preserve stored dates if the device clock changes and show a short notice for a completion that now appears in the future. Derive display dates, currency and labels from the selected language.
 
-## 4. Milestones within 48 hours
+## 4. Development workflow
 
-| Hours | Work and exit check |
-| --- | --- |
-| 0–4 | Confirm rules and deadline. On available Android and iPhone devices, try a minimal local-file probe from Downloads or Files. Verify JavaScript, write/reopen, offline use and JSON download/import. Record the opening steps and pass/fail. Raise any phone support decision while independent work proceeds. |
-| 4–18 | Build Home, activity recording, latest date, history and browser storage. Confirm a saved and backdated entry survives a reopen in a supported browser. |
-| 18–32 | Add edit/delete, search/categories, three languages, expense, due date and backup/restore. Exercise failed writes and invalid restores. |
-| 32–42 | Test the downloadable candidate on desktop and target phones. Fix core-flow, data-loss and backup problems. Record actual outcomes. |
-| 42–48 | Keep six hours for fixes, a final download check and the approved GitHub Release. |
+1. **Verify the delivery path.** On available Android and iPhone devices, open a minimal local-file probe from Downloads or Files. Verify JavaScript, write/reopen, offline use and JSON download/import. Record the opening steps and outcomes. Raise unexpected phone support limits before committing to a release path.
+2. **Build the core flow.** Add Home, recording, latest date, history and browser storage. Verify that a saved and backdated entry survives reopening on a supported path.
+3. **Complete the MVP.** Add edit/delete, search/categories, three languages, optional expense and due date, and backup/restore. Exercise failed writes and invalid restores.
+4. **Verify and release.** Test the downloadable candidate on desktop and target phones. Record observed results and fix core-flow, data-loss and backup defects. Verify the download and publish the approved GitHub Release.
 
 ## 5. Acceptance checks
 
