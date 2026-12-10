@@ -2,7 +2,7 @@
 
 **Date** · 10 December 2026
 
-**Status** · `v1.0.0` is an unpublished GitHub draft targeting `main`. The reviewed files are available in the Stage 7 changes. GitHub asset attachment and final approval are pending. Stage 8 is pending. [Draft release](https://github.com/mrtechnorepairshop/whenlast-ai/releases/tag/untagged-fa7181b5d11d89bf7bb4)
+**Status** · `v1.0.0` is an unpublished GitHub draft targeting `main`. The verified files are available in the Stage 7 PR. GitHub asset attachment and final approval are pending. Stage 8 is pending. [PR #8](https://github.com/mrtechnorepairshop/whenlast-ai/pull/8) · [Draft release](https://github.com/mrtechnorepairshop/whenlast-ai/releases/tag/untagged-fa7181b5d11d89bf7bb4)
 
 ## Approved input
 
@@ -16,7 +16,7 @@ Verified remote `main` at `ce409e7276c12605f50522030cb278be7f671f4b`, the merge 
 | [whenlast-v1.0.0.zip](../release/v1.0.0/whenlast-v1.0.0.zip) | 31,053 bytes | `d21d25c9036e5fd036aa40c6ed98dc126e63e646cb52b9106f1fd0e255848909` |
 | [SHA256SUMS.txt](../release/v1.0.0/SHA256SUMS.txt) | 166 bytes | SHA-256 values for the HTML and ZIP |
 
-The ZIP contains exactly `whenlast.html`, `docs/USER_GUIDE.md` and `RELEASE_NOTES.md`. Python checked the entry list, CRCs and each entry against its source. `unzip -t` passed. A fresh extraction matched the loose HTML and the approved Git blob. `sha256sum -c SHA256SUMS.txt` passed with both files present. The standalone app and package require only a compatible browser once downloaded.
+The ZIP contains exactly `whenlast.html`, `docs/USER_GUIDE.md` and `RELEASE_NOTES.md`. Python checked the entry list, CRCs and each entry against its source. `unzip -t` passed. A fresh extraction matched the loose HTML and the approved Git blob. `sha256sum -c SHA256SUMS.txt` passed with both files present. The standalone app requires only a compatible browser once downloaded. The ZIP extraction uses the operating system’s archive tool.
 
 ## Application verification
 
@@ -33,9 +33,9 @@ The ZIP contains exactly `whenlast.html`, `docs/USER_GUIDE.md` and `RELEASE_NOTE
 
 ## Draft release and manual asset attachment
 
-GitHub accepted the draft creation. Uploading the files to GitHub's separate `uploads.github.com` host returned HTTP 403 under the Cloud network policy. The confirmation for an exact-host grant did not complete and settings did not change. A subsequent draft status check showed `isDraft: true`, target `main` and zero assets. No `v1.0.0` Git tag existed. The ZIP and checksum are included in the Stage 7 review branch so the exact verified files remain downloadable for the maintainer. [Draft release](https://github.com/mrtechnorepairshop/whenlast-ai/releases/tag/untagged-fa7181b5d11d89bf7bb4)
+GitHub accepted the draft creation. Uploading the files to GitHub's separate `uploads.github.com` host returned HTTP 403 under the Cloud network policy. The confirmation for an exact-host grant did not complete and settings did not change. A subsequent draft status check showed `isDraft: true`, target `main` and zero assets. No `v1.0.0` Git tag existed. The ZIP and checksum are included in the Stage 7 review branch. Downloaded the three files from the pinned GitHub commit, verified both asset hashes against the same local checksum file, and reran the archive integrity check. [Package `76d3ed2`](https://github.com/mrtechnorepairshop/whenlast-ai/commit/76d3ed25ae9f0bd87f1564563c87aafeceb9d5e2) · [Draft release](https://github.com/mrtechnorepairshop/whenlast-ai/releases/tag/untagged-fa7181b5d11d89bf7bb4)
 
-1. On the Stage 7 PR's head commit, download `whenlast.html`, `release/v1.0.0/whenlast-v1.0.0.zip` and `release/v1.0.0/SHA256SUMS.txt`. Save the three files in the same folder using those exact filenames.
+1. Save all three reviewed files in the same folder using their original names. [HTML](https://github.com/mrtechnorepairshop/whenlast-ai/blob/76d3ed25ae9f0bd87f1564563c87aafeceb9d5e2/whenlast.html) · [ZIP](https://raw.githubusercontent.com/mrtechnorepairshop/whenlast-ai/76d3ed25ae9f0bd87f1564563c87aafeceb9d5e2/release/v1.0.0/whenlast-v1.0.0.zip) · [Checksums](https://raw.githubusercontent.com/mrtechnorepairshop/whenlast-ai/76d3ed25ae9f0bd87f1564563c87aafeceb9d5e2/release/v1.0.0/SHA256SUMS.txt)
 2. Verify both files with `sha256sum -c SHA256SUMS.txt` from that folder, or compare their SHA-256 values with the manifest using your platform's checksum tool.
 3. In GitHub, open the existing draft, choose **Edit**, add the three files under the asset upload area, and choose **Save draft**. Leave the tag name as `v1.0.0` and the target as `main`. The command-line equivalent from the folder is:
 
@@ -59,5 +59,5 @@ The plan's real-phone gate remains open. Verify the exact download on physical A
 | Baseline | Codex Cloud Runtime guidance, Git, GitHub CLI and the connector. Used `git fetch origin main`, `git ls-remote origin refs/heads/main refs/tags/v1.0.0`, `gh pr view 7`, `git log` and `git worktree add -b stage-7-ship … origin/main`. |
 | Packaging | A Python scratch script used `zipfile` with DEFLATE level 9, fixed entry timestamps and exactly three members. Used `unzip -t`, fresh `unzip -q`, `cmp` and `sha256sum -c SHA256SUMS.txt`. |
 | Regression | Copied the approved test harness beside the extracted file for verification. Ran `GIT_DIR=<repository git directory> python3 -B -u -m unittest discover -s tests -v` there. The Git directory was used to read the historical Stage 3 app. Tried `PLAYWRIGHT_BROWSERS_PATH=<scratch directory> python3 -m playwright install firefox`. |
-| Delivery | Used `gh release create v1.0.0 <assets> --draft --target main --title 'WHENLAST AI v1.0.0' --notes-file RELEASE_NOTES.md`. Verified the saved draft and attachment list with `gh release view`, and the absent release tag with `git ls-remote`. Cloud Environment requested a scoped upload-host grant. Used Git and the GitHub connector for the PR. |
+| Delivery | Used `gh release create v1.0.0 <assets> --draft --target main --title 'WHENLAST AI v1.0.0' --notes-file RELEASE_NOTES.md`. Verified the saved draft and attachment list with `gh release view`, and the absent release tag with `git ls-remote`. Cloud Environment requested a scoped upload-host grant. Used Git and the GitHub connector for the PR. Downloaded the pinned GitHub copy with `curl -fsSL` and checked it with `cmp`, `sha256sum -c` and `unzip -t`. |
 | Codex settings | The visible product was Codex. Exact model ID, reasoning effort and sampling settings were unavailable. |
