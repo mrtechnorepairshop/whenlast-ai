@@ -1,14 +1,13 @@
 # AGENTS.md
 
-## Project and stage
+## Stage gate
 
-WHENLAST AI is a mobile-first, local activity memory assistant. Read [PLAN.md](PLAN.md) for the accepted scope after approval and [Stage 1 evidence](evidence/01-understand.md) for the product context. [Stage 2 evidence](evidence/02-plan.md) records the present approval gate. Stage 3 requires explicit project owner approval before implementation, dependency setup, CI changes or release work begins.
+WHENLAST AI is an offline activity memory assistant. Read [Stage 1](evidence/01-understand.md), the [Stage 2 plan](PLAN.md) and the [Evidence Pack record](evidence/02-plan.md). Implementation, dependency setup, CI changes and release work require explicit owner approval to start Stage 3.
 
-## Implementation guidance for later stages
+## After approval
 
-- Keep the field flow short and the last completed date easy to find. Support Marathi, Hindi and English for all interface copy, including input errors, empty states and accessible names.
-- Use the static web architecture and local JSON schema in the plan. Treat completion dates as calendar dates. Keep app-shell caching separate from records. Keep all personal records on the device and use synthetic examples, tests and evidence.
-- Preserve existing data on failed writes, updates and failed restore. Validate data at the storage and backup boundary. Put delete and replace operations behind clear confirmations.
-- Keep runtime dependencies at zero and choose simple browser APIs. Do not add accounts, telemetry, hosting, external databases, paid APIs or runtime AI without a revised, approved requirement.
-- Keep changes scoped to the current approved stage. Run the applicable checks from the plan and state their exact outcomes. Record a check as untested when it was not run, including missing phones or browser versions. Record usability targets separately from observed results.
-- Keep release packaging and instructions aligned with the actual tested artifact. Protect the default branch through review and CI. Use reviewed tags for releases and minimum permissions in automation.
+- Keep setup to downloading and opening one HTML file in a tested browser. Use plain HTML, CSS and JavaScript with no runtime dependencies or hosting. Require no terminal, local server or helper app on users' phones.
+- Verify the downloaded-file path, storage after closing and reopening, and JSON export/import on real Android Chrome and iPhone Safari. Record the versions and actual results. Escalate unsupported opening or manual-backup-only behavior before claiming phone support.
+- Keep quick logging, history and date lookup easy to use. Translate all interface copy to Marathi, Hindi and English. Store calendar dates and validate versioned backup data before replacing records.
+- Keep data on the device. Preserve existing snapshots on failed writes and invalid restores. Make session-only use explicit. Confirm destructive actions and put backup within easy reach.
+- Record actual Codex tools, user prompts, visible settings, decisions and test outcomes in the Evidence Pack. Mark unobserved details unknown. Use synthetic records and keep secrets out of evidence.
